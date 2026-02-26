@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venom Store - Dual Menu</title>
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- 
+        ========================================
+        ICONOS SVG - Bootstrap Icons
+        ========================================
+        Catálogo de iconos: https://icons.getbootstrap.com/
+        Los iconos se copian como SVG inline desde esa página.
+        Ejemplo: buscar "cart3" y copiar el código SVG.
+        ========================================
+    -->
+    
+    <!-- CSS Base -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    
+    <!-- CSS Componentes -->
+    <link rel="stylesheet" href="components/menu-left/menu-left.css">
+    <link rel="stylesheet" href="components/menu-right/menu-right.css">
+    <link rel="stylesheet" href="components/home/home.css">
+    <link rel="stylesheet" href="components/productos/productos.css">
+    <link rel="stylesheet" href="components/carrito/carrito.css">
+    <link rel="stylesheet" href="components/modales/modales.css">
+    <link rel="stylesheet" href="components/perfil/perfil.css">
+    
+    <!-- Scripts con defer: se ejecutan en orden una vez que el DOM está listo -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/productos.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- NAVBAR MOBILE/TABLET (Bootstrap Colapsable) -->
+    <nav class="navbar navbar-dark navbar-mobile fixed-top">
+        <div class="container-fluid">
+            <!-- Logo a la izquierda -->
+            <a class="navbar-brand" href="#">
+                <img src="img/iconos/venom-logo.svg" alt="Venom" height="40">
+                <span class="brand-text">VENOM STORE</span>
+            </a>
+            
+            <!-- Contenedor derecho: Perfil + Hamburguesa -->
+            <div class="d-flex align-items-center gap-2">
+                <!-- Icono: bi-person de https://icons.getbootstrap.com/ -->
+                <button class="btn btn-link perfil-mobile-btn" data-bs-toggle="modal" data-bs-target="#modalLogin" aria-label="Mi perfil">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-person">
+                        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+                    </svg>
+                </button>
+                
+                <!-- Botón hamburguesa -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMobile">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            
+            <!-- Menú colapsable -->
+            <div class="collapse navbar-collapse" id="navbarMobile">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#modalSobreNosotros">SOBRE NOSOTROS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#modalUniversoVenom">UNIVERSO VENOM</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#modalContacto">CONTACTO</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <div class="dual-menu-container">
+        
+        <!-- MENÚ IZQUIERDO -->
+        <div class="menu-left">
+            <a href="#" class="menu-left-item active" data-content="home">
+                <div class="menu-left-icon">
+                    <img src="img/iconos/venom-logo.svg" alt="Venom Logo">
+                </div>
+                <span class="menu-left-label">Home</span>
+            </a>
+
+            <a href="#" class="menu-left-item" data-content="productos">
+                <div class="menu-left-icon">
+                    <!-- Icono: bi-cart3 de https://icons.getbootstrap.com/ -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-cart3">
+                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+                    </svg>
+                </div>
+                <span class="menu-left-label">Productos</span>
+            </a>
+
+            <a href="#" class="menu-left-item" data-content="ofertas">
+                <div class="menu-left-icon">
+                    <!-- Icono: bi-tag-fill de https://icons.getbootstrap.com/ -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-tag-fill">
+                        <path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/>
+                    </svg>
+                </div>
+                <span class="menu-left-label">Ofertas</span>
+            </a>
+
+            <a href="#" class="menu-left-item" data-content="carrito">
+                <div class="menu-left-icon">
+                    <!-- Icono: bi-bag-fill de https://icons.getbootstrap.com/ -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-bag-fill">
+                        <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4z"/>
+                    </svg>
+                    <span class="cart-badge-left" id="contador-carrito">0</span>
+                </div>
+                <span class="menu-left-label">Carrito</span>
+                <span class="cart-total-badge oculto" id="total-carrito-badge"></span>
+            </a>
+        </div>
+
+        <!-- CONTENIDO CENTRAL -->
+        <div class="content-center">
+            
+            <!-- HOME -->
+            <div class="content-section active" id="content-home">
+                <div id="carouselVenom" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carouselVenom" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#carouselVenom" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#carouselVenom" data-bs-slide-to="2"></button>
+                    </div>
+                    
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="img/banner/banner1.png" class="d-block w-100" alt="Venom Banner 1">
+                            <div class="carousel-caption">
+                                <span class="carousel-titulo">BIENVENIDO AL UNIVERSO VENOM</span>
+                                <p>Descubre los productos más exclusivos del simbionte más letal</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="img/banner/banner2.webp" class="d-block w-100" alt="Venom Banner 2">
+                            <div class="carousel-caption">
+                                <span class="carousel-titulo">COLECCIÓN OFICIAL</span>
+                                <p>Merchandising premium para verdaderos fans</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="img/banner/banner3.jpg" class="d-block w-100" alt="Venom Banner 3">
+                            <div class="carousel-caption">
+                                <span class="carousel-titulo">FIGURAS DE COLECCIÓN</span>
+                                <p>Piezas únicas de alta calidad para tu colección</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselVenom" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselVenom" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+
+                <h1 class="content-title">VENOM STORE</h1>
+                <p class="content-subtitle">El simbionte más letal te espera</p>
+                
+                <div class="intro-text">
+                    <p>
+                        <strong>Bienvenido</strong> a la <em>tienda oficial</em> de <mark class="highlight">Venom</mark>, 
+                        el simbionte más <strong>icónico</strong> y <em>letal</em> del universo Marvel. 
+                        Aquí encontrarás productos <strong>exclusivos</strong> y de <em>alta calidad</em> 
+                        para los verdaderos fans del antihéroe favorito de todos.
+                    </p>
+                    <p>
+                        Desde <strong>figuras coleccionables</strong> hasta <em>ropa exclusiva</em>, 
+                        cada artículo ha sido <mark class="highlight">cuidadosamente seleccionado</mark> para celebrar 
+                        el <strong>poder</strong> y la <em>oscuridad</em> de Venom.
+                    </p>
+                </div>
+
+                <h2 class="section-title">🔥 Ofertas</h2>
+                <div id="ofertas-home"></div>
+
+                <h2 class="section-title">Productos Destacados</h2>
+                <div id="productos-destacados-home"></div>
+            </div>
+
+            <!-- PRODUCTOS -->
+            <div class="content-section" id="content-productos">
+                <h2 class="content-title">PRODUCTOS</h2>
+                <p class="content-subtitle">Colección completa del simbionte</p>
+                <!-- Filtros de categoría: se rellenan dinámicamente desde main.js -->
+                <div id="filtros-wrapper"></div>
+                <div id="productos-grid"></div>
+            </div>
+
+            <!-- OFERTAS -->
+            <div class="content-section" id="content-ofertas">
+                <h2 class="content-title">🔥 OFERTAS</h2>
+                <p class="content-subtitle">Promociones especiales del universo Venom</p>
+                <div id="ofertas-seccion"></div>
+            </div>
+
+            <!-- CARRITO: se crea dinámicamente con JS al navegar a esta sección -->
+            <!-- y se elimina del DOM al navegar a otra. Ver crearSeccionCarrito() en main.js -->
+        </div>
+
+        <!-- MENÚ DERECHO -->
+        <div class="menu-right">
+            <!-- Icono: bi-person de https://icons.getbootstrap.com/ -->
+            <div class="menu-right-item menu-right-perfil" data-bs-toggle="modal" data-bs-target="#modalLogin" role="button" aria-label="Mi perfil">
+                <div class="menu-right-trigger">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" class="bi bi-person perfil-icon" aria-hidden="true">
+                        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="menu-right-item" data-bs-toggle="modal" data-bs-target="#modalSobreNosotros">
+                <div class="menu-right-trigger">
+                    <span class="menu-right-label">SOBRE NOSOTROS</span>
+                </div>
+            </div>
+
+            <div class="menu-right-item" data-bs-toggle="modal" data-bs-target="#modalUniversoVenom">
+                <div class="menu-right-trigger">
+                    <span class="menu-right-label">UNIVERSO VENOM</span>
+                </div>
+            </div>
+
+            <div class="menu-right-item" data-bs-toggle="modal" data-bs-target="#modalContacto">
+                <div class="menu-right-trigger">
+                    <span class="menu-right-label">CONTACTO</span>
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </main>
+
+    <!-- MODALES -->
+    
+    <!-- Modal Login / Perfil -->
+    <div class="modal fade" id="modalLogin" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-login">
+                <div class="modal-header">
+                    <h2 class="modal-title">👤 MI PERFIL</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- FORMULARIO LOGIN -->
+                    <div class="login-card" id="login-form-container">
+                        <div class="login-card-header">
+                            <img src="img/logo-removebg-preview.png" alt="Venom Logo" class="login-logo">
+                            <h3 class="login-title">INICIAR SESIÓN</h3>
+                            <p class="login-subtitle">Accede a tu cuenta del simbionte</p>
+                        </div>
+                        
+                        <form class="login-form" id="loginForm" method="post" action="login.php">
+                            <!-- Email - Icono: bi-envelope de https://icons.getbootstrap.com/ -->
+                            <div class="form-group">
+                                <label for="loginEmail" class="form-label">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-envelope">
+                                        <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
+                                    </svg>
+                                    Email
+                                </label>
+                                <div class="input-icon-wrapper">
+                                    <input type="email" class="form-control" id="loginEmail" name="email" placeholder="tucorreo@ejemplo.com" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Contraseña - Icono: bi-lock-fill de https://icons.getbootstrap.com/ -->
+                            <div class="form-group">
+                                <label for="loginPassword" class="form-label">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-lock-fill">
+                                        <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"/>
+                                    </svg>
+                                    Contraseña
+                                </label>
+                                <div class="input-icon-wrapper">
+                                    <input type="password" class="form-control" id="loginPassword" name="password" placeholder="••••••••" required>
+                                    <!-- Icono: bi-eye de https://icons.getbootstrap.com/ -->
+                                    <button type="button" class="toggle-password" id="btnTogglePassword">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-eye" id="eyeIcon">
+                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Opciones -->
+                            <div class="login-options">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe" name="recordarme" value="1">
+                                    <label class="form-check-label" for="rememberMe">Recordarme</label>
+                                </div>
+                                <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                            </div>
+                            
+                            <!-- Botón Login -->
+                            <button type="submit" class="btn-login">INGRESAR</button>
+                        </form>
+                        
+                        <!-- Divisor -->
+                        <div class="login-divider">
+                            <span>o continúa con</span>
+                        </div>
+                        
+                        <!-- Login Social - Iconos: bi-google y bi-facebook de https://icons.getbootstrap.com/ -->
+                        <div class="social-login">
+                            <button type="button" class="btn-social btn-google">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-google">
+                                    <path d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.7 7.7 0 0 1 5.352 2.082l-2.284 2.284A4.35 4.35 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.8 4.8 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.7 3.7 0 0 0 1.599-2.431H8v-3.08z"/>
+                                </svg>
+                                Google
+                            </button>
+                            <button type="button" class="btn-social btn-facebook">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-facebook">
+                                    <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+                                </svg>
+                                Facebook
+                            </button>
+                        </div>
+                        
+                        <!-- Footer Login -->
+                        <div class="login-footer">
+                            <p>¿No tienes cuenta? <a href="#" id="showRegister">Regístrate aquí</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sobre Nosotros -->
+    <div class="modal fade" id="modalSobreNosotros" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">🕷️ NUESTRA HISTORIA</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Venom Store</strong> nace en <mark class="highlight">2025</mark> con la <em>misión</em> de crear un espacio <strong>único</strong> para los fanáticos del <mark class="highlight">simbionte más icónico</mark> de Marvel.</p>
+                    <p>Creemos que los <strong>verdaderos fans</strong> merecen <em>más</em> que productos genéricos. Por eso, nos dedicamos a <mark class="highlight">curar una colección premium</mark> de <strong>merchandising oficial</strong>.</p>
+                    <div class="modal-valores">
+                        <h3>🎯 NUESTROS VALORES</h3>
+                        <ul>
+                            <li><strong>PASIÓN:</strong> Amamos lo que hacemos</li>
+                            <li><strong>CALIDAD:</strong> Solo merchandising oficial</li>
+                            <li><strong>EXCLUSIVIDAD:</strong> Productos únicos</li>
+                            <li><strong>COMUNIDAD:</strong> Construimos juntos</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- FICHA TÉCNICA DEL ALUMNO -->
+                    <div class="ficha-alumno">
+                        <h3>👩‍💻 DESARROLLADO POR</h3>
+                        <div class="ficha-alumno-content">
+                            <img src="img/foto-personal.jpg" alt="Foto de Samanta Sukevicius" class="foto-alumno">
+                            <div class="datos-alumno">
+                                <p class="nombre-alumno"><strong>Samanta Sukevicius</strong></p>
+                                <ul class="lista-datos">
+                                    <li><strong>Edad:</strong> 39 años</li>
+                                    <li><strong>Email:</strong> samanta.sukevicius@davinci.edu.ar</li>
+                                    <li><strong>Carrera:</strong> Diseño Web</li>
+                                    <li><strong>Materia:</strong> FINAL PROGRAMACIÓN I</li>
+                                </ul>
+                                <!-- Iconos: bi-linkedin, bi-github, bi-instagram de https://icons.getbootstrap.com/ -->
+                                <div class="redes-sociales">
+                                    <a href="https://www.linkedin.com/" target="_blank" class="red-social" title="LinkedIn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-linkedin">
+                                            <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://github.com/" target="_blank" class="red-social" title="GitHub">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-github">
+                                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://instagram.com/" target="_blank" class="red-social" title="Instagram">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="bi bi-instagram">
+                                            <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="creditos"><em>© 2025 - FINAL PROGRAMACIÓN I</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Universo Venom -->
+    <div class="modal fade" id="modalUniversoVenom" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">🌌 EL PODER DEL SIMBIONTE</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Venom</strong> es mucho más que un <em>villano</em> o un <mark class="highlight">antihéroe</mark>. Es una <strong>entidad alienígena</strong> conocida como <em>simbionte</em>.</p>
+                    <h3>💪 CARACTERÍSTICAS</h3>
+                    <ul>
+                        <li>💥 <strong>SÚPER FUERZA:</strong> Hasta 70 toneladas</li>
+                        <li>🕷️ <strong>SENTIDO ARÁCNIDO:</strong> Percepción mejorada</li>
+                        <li>🩹 <strong>REGENERACIÓN:</strong> Curación acelerada</li>
+                        <li>🎭 <strong>CAMBIO DE FORMA:</strong> Transformaciones</li>
+                        <li>🕸️ <strong>TELARAÑAS:</strong> Orgánicas ilimitadas</li>
+                    </ul>
+                    <h3>🎬 PELÍCULAS</h3>
+                    <ul>
+                        <li>🎥 <strong>Venom (2018)</strong> - Tom Hardy</li>
+                        <li>🎥 <strong>Venom: Let There Be Carnage (2021)</strong></li>
+                        <li>🎥 <strong>Venom: The Last Dance (2024)</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Contacto -->
+    <div class="modal fade" id="modalContacto" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">📧 CONTACTO</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h3>📍 Información</h3>
+                    <ul>
+                        <li>📧 <strong>Email:</strong> venomstore@marvel.com</li>
+                        <li>📱 <strong>Teléfono:</strong> +54 9 11 1234-5678</li>
+                        <li>📍 <strong>Ubicación:</strong> Buenos Aires, Argentina</li>
+                        <li>🕐 <strong>Horarios:</strong> Lun-Vie 9:00-18:00</li>
+                    </ul>
+                    <form id="contactFormModal" class="form-contacto" method="post" action="contacto.php">
+                        <h3>✉️ Envíanos un Mensaje</h3>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre</label>
+                                <input type="text" class="form-control" name="nombre" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Teléfono</label>
+                                <input type="tel" class="form-control" name="telefono" placeholder="+54 9 11 1234-5678" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email" placeholder="tu@email.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mensaje</label>
+                            <textarea rows="4" class="form-control" name="mensaje" placeholder="¿En qué podemos ayudarte?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-agregar w-100 btn-enviar">ENVIAR MENSAJE</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Gracias por tu compra -->
+    <div class="modal fade" id="graciasModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">🎉 ¡COMPRA EXITOSA!</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="gracias-icono">🕷️</div>
+                    <h3 class="gracias-titulo">¡GRACIAS POR TU COMPRA!</h3>
+                    <p class="gracias-mensaje">
+                        El simbionte está preparando tu pedido con mucho cuidado.
+                        <br>Recibirás un email de confirmación muy pronto.
+                    </p>
+                    <p class="gracias-footer">
+                        <strong>Venom Store</strong> - El poder del simbionte en tus manos
+                    </p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-agregar" data-bs-dismiss="modal">SEGUIR COMPRANDO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast para notificaciones -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toastCarrito" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-dark text-white">
+                <strong class="me-auto">🛝 Venom Store</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+            </div>
+            <div class="toast-body bg-dark text-white" id="toastMensaje">
+                Producto agregado al carrito
+            </div>
+        </div>
+    </div>
+
+    </body>
+</html>

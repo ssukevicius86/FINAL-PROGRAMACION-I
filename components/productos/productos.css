@@ -1,0 +1,166 @@
+/* ========================================
+   PRODUCTOS COMPONENT STYLES
+   ======================================== */
+
+/* LISTA DE PRODUCTOS (accesibilidad + Bootstrap) */
+.productos-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.producto-card {
+    background: rgba(68, 71, 67, 0.2);
+    backdrop-filter: blur(15px) saturate(150%);
+    -webkit-backdrop-filter: blur(15px) saturate(150%);
+    border: 1px solid rgba(199, 55, 44, 0.3);
+    border-radius: 20px;
+    padding: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.producto-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(199, 55, 44, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none; /* Permite que los clicks pasen a través */
+    z-index: 0;
+}
+
+.producto-card:hover::before {
+    opacity: 1;
+}
+
+.producto-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 20px 40px rgba(199, 55, 44, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border-color: var(--color-rojo-brillante);
+}
+
+.producto-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(199, 55, 44, 0.2);
+}
+
+.producto-link {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-decoration: none;
+    color: inherit;
+}
+
+.producto-card h3 {
+    color: var(--color-blanco);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.producto-card .precio {
+    color: var(--color-rojo-brillante);
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(199, 55, 44, 0.5);
+}
+
+.btn-agregar {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--color-rojo-brillante) 0%, var(--color-rojo-oscuro) 100%);
+    color: var(--color-blanco);
+    border: 1px solid rgba(199, 55, 44, 0.5);
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    margin-top: auto;
+    box-shadow: 
+        0 4px 15px rgba(199, 55, 44, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-agregar::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.btn-agregar:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-agregar:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 30px rgba(199, 55, 44, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .productos-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .producto-card img {
+        height: 200px;
+    }
+}
+
+/* LINK DEL PRODUCTO - PARA IR A DETALLE */
+.producto-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+.producto-link:hover {
+    color: inherit;
+}
+
+.producto-card:hover .producto-link h3 {
+    color: var(--color-rojo-brillante);
+    transition: color 0.3s ease;
+}
+
+/* Asegurar que el botón esté encima */
+.producto-card .btn-agregar {
+    position: relative;
+    z-index: 2;
+}

@@ -1,0 +1,427 @@
+/* ========================================
+   MODALES COMPONENT STYLES
+   ======================================== */
+
+/* MODALES GLASSMORPHISM */
+.modal-content {
+    background: rgba(25, 18, 17, 0.9);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid rgba(199, 55, 44, 0.4);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 0 40px rgba(199, 55, 44, 0.3);
+    border-radius: 20px;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(199, 55, 44, 0.3);
+    background: rgba(199, 55, 44, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px 20px 0 0;
+    padding: 1rem 1.5rem;
+}
+
+/* Posición del botón cerrar */
+.modal-header .btn-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.modal-title {
+    color: var(--color-rojo-brillante);
+    font-weight: 900;
+    text-transform: uppercase;
+    text-shadow: 
+        0 0 15px rgba(199, 55, 44, 0.8),
+        0 0 30px rgba(199, 55, 44, 0.4);
+    letter-spacing: 2px;
+}
+
+.modal-body {
+    color: var(--color-blanco);
+    line-height: 1.8;
+}
+
+.modal-body h4 {
+    color: var(--color-rojo-brillante);
+    margin-top: 25px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(199, 55, 44, 0.5);
+}
+
+.modal-body ul {
+    list-style: none;
+    padding: 0;
+}
+
+.modal-body ul li {
+    padding: 12px 15px;
+    margin: 5px 0;
+    background: rgba(68, 71, 67, 0.2);
+    backdrop-filter: blur(5px);
+    border-radius: 8px;
+    border-left: 3px solid rgba(199, 55, 44, 0.4);
+    transition: all 0.3s ease;
+}
+
+.modal-body ul li:hover {
+    background: rgba(199, 55, 44, 0.2);
+    border-left-color: var(--color-rojo-brillante);
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(199, 55, 44, 0.3);
+}
+
+.btn-close {
+    /* Sobreescribir el color del botón cerrar de Bootstrap */
+    filter: invert(35%) sepia(90%) saturate(1500%) hue-rotate(335deg) brightness(95%);
+    opacity: 1;
+    margin: 0!important;
+}
+
+.btn-close:hover {
+    filter: invert(35%) sepia(90%) saturate(2000%) hue-rotate(335deg) brightness(110%);
+    opacity: 1;
+    transform: rotate(90deg);
+    transition: all 0.3s ease;
+}
+
+/* SECCIONES INTERNAS DE MODALES */
+.modal-valores {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(199, 55, 44, 0.05);
+    border-radius: 10px;
+    border-left: 3px solid var(--color-rojo-brillante);
+}
+
+.modal-valores h3 {
+    white-space: nowrap;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 400px) {
+    .modal-valores h3 {
+        font-size: 1rem;
+    }
+}
+
+.modal-info-personal {
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(199, 55, 44, 0.05);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.modal-info-personal p {
+    color: var(--color-gris-suave);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.modal-info-personal strong {
+    color: var(--color-rojo-brillante);
+}
+
+.modal-info-personal em {
+    color: var(--color-gris-placeholder);
+}
+
+.modal-comics {
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(199, 55, 44, 0.05);
+    border-radius: 8px;
+}
+
+.modal-comics h4 {
+    font-size: 1.1rem;
+}
+
+.modal-comics p {
+    font-size: 0.9rem;
+}
+
+/* FORMULARIO CONTACTO */
+.form-contacto {
+    margin-top: 30px;
+    background: rgba(199, 55, 44, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(199, 55, 44, 0.2);
+}
+
+.form-contacto .form-label {
+    color: var(--color-gris-suave);
+}
+
+.form-contacto .form-control {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(199, 55, 44, 0.4);
+    color: var(--color-blanco-puro);
+    transition: all 0.3s ease;
+}
+
+.form-contacto .form-control:focus {
+    border-color: var(--color-rojo-brillante);
+    box-shadow: 0 0 15px rgba(199, 55, 44, 0.3);
+    background: rgba(0,0,0,0.7);
+}
+
+.form-contacto .form-control::placeholder {
+    color: var(--color-gris-placeholder);
+}
+
+.form-contacto textarea {
+    resize: vertical;
+}
+
+.btn-enviar {
+    background: linear-gradient(135deg, var(--color-rojo-brillante), var(--color-rojo-oscuro));
+    border: none;
+    font-weight: 700;
+    padding: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-enviar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(199, 55, 44, 0.5);
+}
+
+/* HIGHLIGHT */
+.highlight {
+    background: rgba(199, 55, 44, 0.2);
+    padding: 2px 5px;
+    border-radius: 3px;
+    color: var(--color-rojo-brillante);
+}
+
+/* MODAL GRACIAS */
+.gracias-icono {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.gracias-titulo {
+    color: var(--color-rojo-brillante);
+    margin-bottom: 15px;
+}
+
+.gracias-mensaje {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.gracias-footer {
+    color: var(--color-gris-claro);
+}
+
+/* ========================================
+   FICHA TÉCNICA DEL ALUMNO
+   ======================================== */
+
+.ficha-alumno {
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(199, 55, 44, 0.1), rgba(25, 18, 17, 0.3));
+    border-radius: 15px;
+    border: 1px solid rgba(199, 55, 44, 0.3);
+}
+
+.ficha-alumno h3 {
+    color: var(--color-rojo-brillante);
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(199, 55, 44, 0.5);
+}
+
+.ficha-alumno-content {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.foto-alumno {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--color-rojo-brillante);
+    box-shadow: 
+        0 0 20px rgba(199, 55, 44, 0.5),
+        0 0 40px rgba(199, 55, 44, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.foto-alumno:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 0 30px rgba(199, 55, 44, 0.7),
+        0 0 60px rgba(199, 55, 44, 0.4);
+}
+
+.datos-alumno {
+    flex: 1;
+    min-width: 200px;
+}
+
+.nombre-alumno {
+    font-size: 1.5rem;
+    color: var(--color-blanco);
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(199, 55, 44, 0.5);
+}
+
+.lista-datos {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.lista-datos li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(199, 55, 44, 0.2);
+    color: var(--color-blanco);
+}
+
+.lista-datos li:last-child {
+    border-bottom: none;
+}
+
+.redes-sociales {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+.red-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: rgba(199, 55, 44, 0.2);
+    border: 1px solid var(--color-rojo-brillante);
+    border-radius: 50%;
+    color: var(--color-rojo-brillante);
+    transition: all 0.3s ease;
+}
+
+.red-social:hover {
+    background: var(--color-rojo-brillante);
+    color: var(--color-blanco);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(199, 55, 44, 0.5);
+}
+
+.creditos {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--color-gris-claro);
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Responsive para ficha alumno */
+@media (max-width: 576px) {
+    /* Header del modal con más espacio para la X */
+    .modal-header {
+        padding-right: 50px;
+    }
+    
+    /* Títulos de modales más pequeños */
+    .modal-title {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+    
+    .modal-body h3 {
+        font-size: 1rem;
+        white-space: nowrap;
+    }
+    
+    .modal-body p {
+        font-size: 0.9rem;
+    }
+    
+    .modal-body ul li {
+        font-size: 0.85rem;
+        padding: 8px 10px;
+    }
+    
+    .modal-valores {
+        padding: 15px;
+    }
+    
+    .modal-valores h3 {
+        font-size: 0.95rem;
+    }
+    
+    .ficha-alumno {
+        padding: 15px;
+    }
+    
+    .ficha-alumno h3 {
+        font-size: 0.95rem;
+    }
+    
+    .ficha-alumno-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .foto-alumno {
+        width: 130px;
+        height: 130px;
+    }
+    
+    .nombre-alumno {
+        font-size: 1.1rem;
+    }
+    
+    .lista-datos li {
+        font-size: 0.8rem;
+        padding: 8px 5px;
+        word-break: break-word;
+    }
+    
+    .lista-datos li strong {
+        display: block;
+        margin-bottom: 2px;
+    }
+    
+    .redes-sociales {
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .red-social {
+        width: 38px;
+        height: 38px;
+    }
+    
+    .red-social svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .creditos {
+        font-size: 0.8rem;
+    }
+}
+
+/* TOAST CONTAINER */
+.toast-container {
+    z-index: 1100;
+}

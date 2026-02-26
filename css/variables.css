@@ -1,0 +1,298 @@
+/* ===============================================
+   VARIABLES GLOBALES Y ESTILOS BASE
+   =============================================== */
+
+/* Paleta de colores Venom */
+:root {
+    /* =========================================
+       BREAKPOINTS BOOTSTRAP
+       =========================================
+       Referencia rápida:
+       - Mobile:  < 576px (xs - sin media query)
+       - Tablet:  ≥ 768px (md)
+       - Desktop: ≥ 992px (lg)
+       ========================================= */
+    
+    /* Breakpoints min-width (mobile first) */
+    --breakpoint-sm: 576px;   /* Landscape phones */
+    --breakpoint-md: 768px;   /* Tablets */
+    --breakpoint-lg: 992px;   /* Desktops */
+    --breakpoint-xl: 1200px;  /* Large desktops */
+    --breakpoint-xxl: 1400px; /* Extra large desktops */
+    
+    /* Breakpoints max-width (para media queries descendentes) */
+    --breakpoint-mobile-max: 575.98px;   /* Mobile: < 576px */
+    --breakpoint-tablet-max: 767.98px;   /* Tablet portrait: < 768px */
+    --breakpoint-tablet-lg-max: 991.98px; /* Tablet landscape: < 992px */
+    --breakpoint-desktop-max: 1199.98px; /* Desktop: < 1200px */
+    --breakpoint-xl-max: 1399.98px;      /* XL: < 1400px */
+    
+    /* Alias simplificados para uso común */
+    --mobile: 575.98px;  /* max-width para estilos mobile */
+    --tablet: 768px;     /* min-width para tablet */
+    --desktop: 992px;    /* min-width para desktop */
+    
+    /* Colores principales */
+    --color-rojo-oscuro: #710D0B;
+    --color-rojo-brillante: #C7372C;
+    --color-gris: #6E7176;
+    --color-negro: #191211;
+    --color-blanco: #D6D7D2;
+    
+    /* Colores adicionales */
+    --color-negro-puro: #15161A;
+    --color-gris-oscuro: #444743;
+    --color-gris-claro: #888;
+    
+    /* Colores neutros */
+    --color-blanco-puro: #fff;
+    --color-negro-absoluto: #000;
+    --color-gris-medio: #999;
+    --color-gris-suave: #ccc;
+    --color-gris-placeholder: #666;
+    --color-rojo-secundario: #94383F;
+}
+
+/* Reset y estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-negro);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--color-blanco);
+    overflow-x: hidden;
+}
+
+.bg-venom {
+    background-color: var(--color-negro);
+}
+
+/* Tipografías Venom */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* ===============================================
+   NAVBAR GLOBAL
+   =============================================== */
+
+/* Navbar sticky con efecto glass */
+.navbar {
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+/* Logo animado */
+.navbar-brand img {
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.navbar-brand:hover img {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.9));
+}
+
+/* Enlaces del navbar con efecto hover */
+.nav-link {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease !important;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--color-rojo-brillante);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-rojo-brillante) !important;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+    transform: translateY(-2px);
+}
+
+.nav-link:hover::before {
+    width: 80%;
+}
+
+.nav-link.active {
+    color: var(--color-rojo-brillante) !important;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 1);
+}
+
+/* Badge contador carrito */
+.badge {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Botón hamburguesa personalizado */
+.navbar-toggler:focus {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8) !important;
+}
+
+.navbar-toggler-icon {
+    filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.6));
+}
+
+/* ===============================================
+   FOOTER GLOBAL
+   =============================================== */
+
+.footer-venom {
+    background: linear-gradient(135deg, var(--color-negro) 0%, var(--color-rojo-oscuro) 100%);
+    border-top: 3px solid var(--color-rojo-brillante);
+    padding: 3rem 0 2rem 0;
+}
+
+.info-personal-footer h3 {
+    color: var(--color-rojo-brillante);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(231, 1, 3, 0.6);
+}
+
+.info-personal-footer p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+}
+
+.foto-personal {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 5px solid var(--color-rojo-brillante);
+    box-shadow: 
+        0 0 20px rgba(231, 1, 3, 0.6),
+        0 0 40px rgba(126, 2, 2, 0.4);
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.foto-personal:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 0 30px rgba(231, 1, 3, 0.8),
+        0 0 60px rgba(126, 2, 2, 0.6);
+}
+
+/* ===============================================
+   UTILIDADES GLOBALES
+   =============================================== */
+
+/* Botones personalizados */
+.btn-venom {
+    background: linear-gradient(135deg, var(--color-rojo-oscuro) 0%, var(--color-rojo-brillante) 100%);
+    border: 2px solid var(--color-rojo-brillante);
+    color: white;
+    padding: 0.75rem 2rem;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(231, 1, 3, 0.4);
+}
+
+.btn-venom:hover {
+    background: linear-gradient(135deg, var(--color-rojo-brillante) 0%, var(--color-rojo-oscuro) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(231, 1, 3, 0.6);
+    color: white;
+}
+
+/* Animación de resplandor */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 10px var(--color-rojo-brillante), 0 0 20px var(--color-rojo-oscuro);
+    }
+    50% {
+        box-shadow: 0 0 20px var(--color-rojo-brillante), 0 0 30px var(--color-rojo-oscuro);
+    }
+}
+
+/* Títulos con efecto neón */
+.title-neon {
+    text-shadow: 
+        0 0 10px rgba(231, 1, 3, 0.8),
+        0 0 20px rgba(231, 1, 3, 0.6),
+        0 0 30px rgba(231, 1, 3, 0.4);
+}
+
+/* ===============================================
+   RESPONSIVE GLOBAL
+   ===============================================
+   NOTA: Las CSS variables NO funcionan en @media()
+   Usar valores directos según breakpoints definidos:
+   - Mobile:  max-width: 575.98px
+   - Tablet:  max-width: 767.98px / min-width: 768px
+   - Desktop: max-width: 991.98px / min-width: 992px
+   =============================================== */
+
+/* Tablet landscape y menor (--breakpoint-tablet-lg-max: 991.98px) */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: linear-gradient(135deg, #1a0000 0%, #300000 100%);
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 10px;
+        border: 1px solid var(--color-rojo-brillante);
+        box-shadow: 0 4px 20px rgba(255, 0, 0, 0.3);
+    }
+
+    .nav-link {
+        padding: 0.75rem 1rem !important;
+        border-bottom: 1px solid rgba(255, 0, 0, 0.2);
+    }
+
+    .nav-link:last-child {
+        border-bottom: none;
+    }
+
+    .info-personal-footer {
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+    .foto-personal {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+/* Tablet portrait y menor (--breakpoint-tablet-max: 767.98px) */
+@media (max-width: 767.98px) {
+    .foto-personal {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* Mobile (--breakpoint-mobile-max: 575.98px) */
+@media (max-width: 575.98px) {
+    .foto-personal {
+        width: 150px;
+        height: 150px;
+    }
+}
