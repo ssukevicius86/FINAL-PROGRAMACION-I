@@ -123,7 +123,13 @@ const VenomStore = (function() {
                     // Crear la sección del carrito dinámicamente
                     const seccionCarrito = crearSeccionCarrito();
                     seccionCarrito.classList.add('active');
-                    document.querySelector('.content-center').append(seccionCarrito);
+                    const contentCenter = document.querySelector('.content-center');
+                    const footerVenom = contentCenter.querySelector('.footer-venom');
+                    if (footerVenom) {
+                        contentCenter.insertBefore(seccionCarrito, footerVenom);
+                    } else {
+                        contentCenter.append(seccionCarrito);
+                    }
                     renderCarrito();
                 } else {
                     const targetSection = document.getElementById('content-' + target);
