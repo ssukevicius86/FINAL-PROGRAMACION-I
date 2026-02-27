@@ -81,6 +81,9 @@ const VenomStore = (function() {
             }
         }
     }
+
+    // Permite navegar desde los links del footer (y cualquier enlace con hash)
+    window.addEventListener('hashchange', verificarNavegacionHash);
     
     
     // ========================================
