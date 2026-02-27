@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ========================================
  * VENOM STORE - MAIN.JS
  * ========================================
@@ -13,6 +13,14 @@
 
 'use strict';
 
+// Auxiliar reusable: crea un <path> SVG con el d especificado.
+// Se define fuera del IIFE para poder usarlo también en el bloque de login.
+function crearPathSVG(d) {
+    const ruta = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    ruta.setAttribute('d', d);
+    return ruta;
+}
+
 // ========================================
 // MÓDULO PRINCIPAL (IIFE para evitar contaminar window)
 // ========================================
@@ -23,6 +31,7 @@ const VenomStore = (function() {
     // VARIABLES PRIVADAS DEL MÓDULO
     // ========================================
     const LS_CLAVE_CARRITO = 'venomstore_carrito';
+    let temporizadorBanner = null;  // Referencia al setTimeout del banner para poder limpiarlo
     
     
     // ========================================
@@ -45,18 +54,6 @@ const VenomStore = (function() {
         localStorage.setItem(LS_CLAVE_CARRITO, JSON.stringify(carrito));
     }
     
-    /**
-     * Busca un producto por ID en el catálogo
-     * @param {number} id - ID del producto
-     * @returns {Object|undefined} Producto encontrado o undefined
-     */
-    function buscarProductoPorId(id) {
-        return window.productos.find(function(p) { 
-            return p.id === id; 
-        });
-    }
-    
-    
     // ========================================
     // INICIALIZACIÓN
     // ========================================
@@ -65,20 +62,16 @@ const VenomStore = (function() {
      * Inicializa la aplicación
      */
     function init() {
-        console.log('🕷️ Venom Store - Iniciando...');
-        
         initNavegacion();
         initProductos();
         initEventosGlobales();
-        checkHashNavigation();
-        
-        console.log('✅ Venom Store - Listo!');
+        verificarNavegacionHash();
     }
     
     /**
      * Verifica si la URL tiene un hash y navega a esa sección
      */
-    function checkHashNavigation() {
+    function verificarNavegacionHash() {
         const hash = window.location.hash;
         if (hash) {
             const target = hash.replace('#', '');
@@ -158,7 +151,7 @@ const VenomStore = (function() {
         const svgVacio = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svgVacio.setAttribute('width', '80'); svgVacio.setAttribute('height', '80');
         svgVacio.setAttribute('fill', 'currentColor'); svgVacio.setAttribute('viewBox', '0 0 16 16'); svgVacio.setAttribute('aria-hidden', 'true');
-        svgVacio.innerHTML = '<path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4z"/>';
+        svgVacio.append(crearPathSVG('M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4z'));
         const h3Vacio = document.createElement('h3');
         h3Vacio.textContent = 'Tu carrito está vacío';
         const pVacio = document.createElement('p');
@@ -177,7 +170,10 @@ const VenomStore = (function() {
         const svgVaciar = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svgVaciar.setAttribute('width', '16'); svgVaciar.setAttribute('height', '16');
         svgVaciar.setAttribute('fill', 'currentColor'); svgVaciar.setAttribute('viewBox', '0 0 16 16'); svgVaciar.setAttribute('aria-hidden', 'true');
-        svgVaciar.innerHTML = '<path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>';
+        svgVaciar.append(
+            crearPathSVG('M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z'),
+            crearPathSVG('M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z')
+        );
         btnVaciar.append(svgVaciar, document.createTextNode(' Vaciar carrito'));
         btnVaciar.addEventListener('click', function() {
             vaciarCarrito();
@@ -264,9 +260,7 @@ const VenomStore = (function() {
      * Cada tarjeta enlaza a la sección Productos filtrada por categoría.
      */
     function renderOfertasHome() {
-        console.log('🔥 renderOfertasHome() ejecutándose...');
         const contenedor = document.getElementById('ofertas-home');
-        console.log('📦 Contenedor #ofertas-home:', contenedor);
         if (!contenedor) {
             console.error('❌ No se encontró el elemento #ofertas-home en el DOM');
             return;
@@ -314,7 +308,6 @@ const VenomStore = (function() {
         });
 
         contenedor.append(grid);
-        console.log('✅ renderOfertasHome() - grid agregado con', OFERTAS_HOME.length, 'tarjetas');
     }
 
     /**
@@ -400,9 +393,6 @@ const VenomStore = (function() {
         });
         
         container.append(row);
-        
-        // Inicializar eventos de botones después de renderizar
-        initBotonesAgregar(container);
     }
     
     /**
@@ -426,7 +416,7 @@ const VenomStore = (function() {
         card.className = 'producto-card';
         card.setAttribute('data-producto-id', producto.id);
         
-        // Crear link
+        // Crear link (navega a la página de detalle)
         const link = document.createElement('a');
         link.href = 'detalle-producto.html?id=' + producto.id;
         link.className = 'producto-link';
@@ -454,11 +444,15 @@ const VenomStore = (function() {
         catBadge.textContent = producto.categoria;
         link.append(img, h3, precio, catBadge);
         
-        // Botón
+        // Botón: se le agrega el evento aquí mismo (sin buscar el botón después por ID/clase)
         const btn = document.createElement('button');
         btn.className = 'btn-agregar';
-        btn.setAttribute('data-producto-id', producto.id);
         btn.textContent = 'Agregar al Carrito';
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            agregarAlCarrito(producto);
+        });
         
         // Armar card
         card.append(link, btn);
@@ -468,24 +462,6 @@ const VenomStore = (function() {
         
         return li;
     }
-    
-    /**
-     * Inicializa eventos de botones "Agregar al Carrito"
-     * @param {HTMLElement} container - Contenedor donde buscar botones
-     */
-    function initBotonesAgregar(container) {
-        const botones = container.querySelectorAll('.btn-agregar[data-producto-id]');
-        
-        botones.forEach(function(btn) {
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                const id = parseInt(this.getAttribute('data-producto-id'));
-                agregarAlCarrito(id);
-            });
-        });
-    }
-    
     
     // ========================================
     // FILTROS DE CATEGORÍA + BANNER OFERTA
@@ -581,6 +557,12 @@ const VenomStore = (function() {
         const bannerExistente = document.getElementById('banner-oferta');
         if (bannerExistente) bannerExistente.remove();
         
+        // Limpiar temporizador anterior para evitar acumulación de timers
+        if (temporizadorBanner) {
+            clearTimeout(temporizadorBanner);
+            temporizadorBanner = null;
+        }
+        
         // Tipos de banner — se elige uno al azar cada vez que cambia la categoría
         const TIPOS_BANNER = [
             {
@@ -661,8 +643,9 @@ const VenomStore = (function() {
             if (segundos < 0) clearInterval(intervalo);
         }, 1000);
         
-        setTimeout(function() {
+        temporizadorBanner = setTimeout(function() {
             clearInterval(intervalo);
+            temporizadorBanner = null;
             const b = document.getElementById('banner-oferta');
             if (b) b.remove();
         }, 10000);
@@ -674,39 +657,31 @@ const VenomStore = (function() {
     // ========================================
     
     /**
-     * Agrega un producto al carrito (solo lógica de datos)
-     * @param {number} idProducto - ID del producto
+     * Agrega un producto al carrito (solo lógica de datos).
+     * Recibe el objeto producto completo, evitando una búsqueda adicional.
+     * @param {Object} producto - Objeto producto
      * @returns {boolean} true si se agregó correctamente
      */
-    function agregarProductoAlCarrito(idProducto) {
-        const producto = buscarProductoPorId(idProducto);
+    function agregarProductoAlCarrito(producto) {
         if (!producto) return false;
         
         const carrito = obtenerCarrito();
         const existente = carrito.find(function(item) { 
-            return item.id === idProducto; 
+            return item.producto.id === producto.id; 
         });
         
         if (existente) {
             // Usar ItemCarrito para encapsular la lógica de incremento
-            const item = ItemCarrito.fromPlainObject(existente);
-            const stockMax = producto.stock || 10;
-            if (item.cantidad < stockMax) {
-                item.incrementar();
-                existente.cantidad = item.cantidad;
+            const itemCarrito = ItemCarrito.fromPlainObject(existente);
+            if (itemCarrito.cantidad < producto.stock) {
+                itemCarrito.incrementar();
+                existente.cantidad = itemCarrito.cantidad;
             } else {
                 return false; // Stock máximo alcanzado
             }
         } else {
-            // Crear nueva instancia con la clase constructora y guardar como objeto plano
-            const nuevoItem = new ItemCarrito(
-                producto.id,
-                producto.nombre,
-                producto.precio,
-                producto.rutaImagen || producto.imagen,
-                1,
-                producto.stock || 10
-            );
+            // Crear nueva instancia con la clase constructora
+            const nuevoItem = new ItemCarrito(producto, 1);
             carrito.push(nuevoItem.toPlainObject());
         }
         
@@ -722,12 +697,12 @@ const VenomStore = (function() {
      */
     function modificarCantidadEnCarrito(id, cambio) {
         const carrito = obtenerCarrito();
-        const item = carrito.find(function(i) { return i.id === id; });
+        const item = carrito.find(function(i) { return i.producto.id === id; });
         
         if (!item) return false;
         
         const nuevaCantidad = item.cantidad + cambio;
-        const stockMax = item.stock || 10;
+        const stockMax = item.producto.stock || 10;
         
         if (nuevaCantidad < 1 || nuevaCantidad > stockMax) {
             return false;
@@ -744,7 +719,7 @@ const VenomStore = (function() {
      */
     function eliminarProductoDelCarrito(id) {
         let carrito = obtenerCarrito();
-        carrito = carrito.filter(function(i) { return i.id !== id; });
+        carrito = carrito.filter(function(i) { return i.producto.id !== id; });
         guardarCarrito(carrito);
     }
     
@@ -761,17 +736,17 @@ const VenomStore = (function() {
     // ========================================
     
     /**
-     * Agrega al carrito y actualiza UI
-     * @param {number} idProducto - ID del producto
+     * Agrega al carrito y actualiza UI.
+     * Recibe el objeto producto completo para evitar una búsqueda adicional.
+     * @param {Object} producto - Objeto producto
      */
-    function agregarAlCarrito(idProducto) {
-        const producto = buscarProductoPorId(idProducto);
+    function agregarAlCarrito(producto) {
         if (!producto) {
-            console.error('❌ Producto no encontrado:', idProducto);
+            console.error('❌ Producto no válido');
             return;
         }
         
-        const agregado = agregarProductoAlCarrito(idProducto);
+        const agregado = agregarProductoAlCarrito(producto);
         
         if (agregado) {
             actualizarContador();
@@ -782,7 +757,8 @@ const VenomStore = (function() {
     }
     
     /**
-     * Muestra un toast de Bootstrap con el mensaje
+     * Muestra un toast de Bootstrap con el mensaje.
+     * Reutiliza la instancia existente para evitar conflictos al presionar rápido.
      * @param {string} mensaje - Mensaje a mostrar
      */
     function mostrarToast(mensaje) {
@@ -790,8 +766,9 @@ const VenomStore = (function() {
         const toastMensaje = document.getElementById('toastMensaje');
         if (toastEl && toastMensaje) {
             toastMensaje.textContent = mensaje;
-            const toast = new bootstrap.Toast(toastEl, { delay: 2500 });
-            toast.show();
+            // Reutilizar instancia existente o crear una nueva
+            const toastActual = bootstrap.Toast.getInstance(toastEl) || new bootstrap.Toast(toastEl, { delay: 2500 });
+            toastActual.show();
         }
     }
     
@@ -851,7 +828,7 @@ const VenomStore = (function() {
             let total = 0;
             
             carrito.forEach(function(item) {
-                const subtotal = item.precio * item.cantidad;
+                const subtotal = item.producto.precio * item.cantidad;
                 total += subtotal;
                 
                 const li = crearCarritoItemElemento(item, subtotal);
@@ -865,9 +842,6 @@ const VenomStore = (function() {
             if (totalPrecio) {
                 totalPrecio.textContent = '$' + total.toLocaleString('es-AR');
             }
-            
-            // Inicializar eventos de botones del carrito
-            initBotonesCarrito();
         }
     }
     
@@ -883,8 +857,8 @@ const VenomStore = (function() {
         
         // Imagen
         const img = document.createElement('img');
-        img.src = item.imagen;
-        img.alt = item.nombre;
+        img.src = item.producto.rutaImagen || item.producto.imagen;
+        img.alt = item.producto.nombre;
         img.className = 'carrito-item-img';
         img.addEventListener('error', function() {
             this.src = 'img/logo-removebg-preview.png';
@@ -894,14 +868,13 @@ const VenomStore = (function() {
         const info = document.createElement('div');
         info.className = 'carrito-item-info';
         
-        // h3: sub-nivel directo de h2 (sección carrito), sin saltear niveles
         const h3 = document.createElement('h3');
         h3.className = 'carrito-item-nombre';
-        h3.textContent = item.nombre;
+        h3.textContent = item.producto.nombre;
         
         const precio = document.createElement('p');
         precio.className = 'precio';
-        precio.textContent = '$' + item.precio.toLocaleString('es-AR');
+        precio.textContent = '$' + item.producto.precio.toLocaleString('es-AR');
         
         info.append(h3, precio);
         
@@ -911,9 +884,11 @@ const VenomStore = (function() {
         
         const btnMenos = document.createElement('button');
         btnMenos.className = 'btn-cantidad menos';
-        btnMenos.setAttribute('data-id', item.id);
         btnMenos.textContent = '−';
         btnMenos.disabled = item.cantidad <= 1;
+        btnMenos.addEventListener('click', function() {
+            modificarCantidad(item.producto.id, -1);
+        });
         
         const cantidadSpan = document.createElement('span');
         cantidadSpan.className = 'cantidad-display';
@@ -921,9 +896,11 @@ const VenomStore = (function() {
         
         const btnMas = document.createElement('button');
         btnMas.className = 'btn-cantidad mas';
-        btnMas.setAttribute('data-id', item.id);
         btnMas.textContent = '+';
-        btnMas.disabled = item.cantidad >= (item.stock || 10);
+        btnMas.disabled = item.cantidad >= (item.producto.stock || 10);
+        btnMas.addEventListener('click', function() {
+            modificarCantidad(item.producto.id, 1);
+        });
         
         controles.append(btnMenos, cantidadSpan, btnMas);
         
@@ -937,8 +914,10 @@ const VenomStore = (function() {
         
         const btnEliminar = document.createElement('button');
         btnEliminar.className = 'btn-eliminar';
-        btnEliminar.setAttribute('data-id', item.id);
         btnEliminar.textContent = 'Eliminar';
+        btnEliminar.addEventListener('click', function() {
+            eliminarDelCarrito(item.producto.id);
+        });
         
         totalDiv.append(subtotalP, btnEliminar);
         
@@ -949,41 +928,12 @@ const VenomStore = (function() {
     }
     
     /**
-     * Inicializa eventos de botones del carrito con addEventListener
-     */
-    function initBotonesCarrito() {
-        // Botones menos
-        document.querySelectorAll('.btn-cantidad.menos').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                const id = parseInt(this.getAttribute('data-id'));
-                modificarCantidad(id, -1);
-            });
-        });
-        
-        // Botones más
-        document.querySelectorAll('.btn-cantidad.mas').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                const id = parseInt(this.getAttribute('data-id'));
-                modificarCantidad(id, 1);
-            });
-        });
-        
-        // Botones eliminar
-        document.querySelectorAll('.btn-eliminar').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                const id = parseInt(this.getAttribute('data-id'));
-                eliminarDelCarrito(id);
-            });
-        });
-    }
-    
-    /**
      * Actualiza el contador visual del carrito
      */
     function actualizarContador() {
         const carrito = obtenerCarrito();
         const totalItems = carrito.reduce(function(sum, item) { return sum + item.cantidad; }, 0);
-        const totalMonto = carrito.reduce(function(sum, item) { return sum + item.precio * item.cantidad; }, 0);
+        const totalMonto = carrito.reduce(function(sum, item) { return sum + item.producto.precio * item.cantidad; }, 0);
         
         // Badge de cantidad
         const contador = document.getElementById('contador-carrito');
@@ -1013,8 +963,8 @@ const VenomStore = (function() {
             }
         });
     }
-    
-    
+
+
     // ========================================
     // CHECKOUT - PROCESO DE PAGO
     // ========================================
@@ -1027,7 +977,7 @@ const VenomStore = (function() {
         const carrito = obtenerCarrito();
         if (carrito.length === 0) return;
         
-        const total = carrito.reduce(function(s, i) { return s + i.precio * i.cantidad; }, 0);
+        const total = carrito.reduce(function(s, i) { return s + i.producto.precio * i.cantidad; }, 0);
         const contenido = document.getElementById('carrito-contenido');
         if (!contenido) return;
         
@@ -1064,7 +1014,10 @@ const VenomStore = (function() {
         const resumen = document.createElement('div');
         resumen.className = 'checkout-resumen';
         const resumenP = document.createElement('p');
-        resumenP.innerHTML = carrito.length + ' producto(s) — <strong>Total: $' + total.toLocaleString('es-AR') + '</strong>';
+        resumenP.textContent = carrito.length + ' producto(s) — ';
+        const resumenStrong = document.createElement('strong');
+        resumenStrong.textContent = 'Total: $' + total.toLocaleString('es-AR');
+        resumenP.append(resumenStrong);
         resumen.append(resumenP);
         
         const form = document.createElement('form');
@@ -1095,10 +1048,16 @@ const VenomStore = (function() {
             if (requerido) input.required = true;
             // Validación en vivo: quita la clase de error cuando el campo se completa
             input.addEventListener('input', function() {
-                if (this.value.trim()) grupo.classList.remove('campo-error');
+                if (this.value.trim()) {
+                    grupo.classList.remove('campo-error');
+                    this.removeAttribute('aria-invalid');
+                }
             });
             input.addEventListener('change', function() {
-                if (this.value.trim()) grupo.classList.remove('campo-error');
+                if (this.value.trim()) {
+                    grupo.classList.remove('campo-error');
+                    this.removeAttribute('aria-invalid');
+                }
             });
             grupo.append(lbl, input);
             return grupo;
@@ -1149,12 +1108,32 @@ const VenomStore = (function() {
         campoCuotas.id = 'grupo-cuotas';
         campoCuotas.classList.add('oculto');
         
-        // Mostrar cuotas solo si el método es crédito
+        // Sección de datos de tarjeta (débito o crédito)
+        const seccionTarjeta = document.createElement('div');
+        seccionTarjeta.id = 'seccion-tarjeta';
+        seccionTarjeta.className = 'checkout-seccion oculto';
+        const h4Tarjeta = document.createElement('h4');
+        h4Tarjeta.textContent = '💳 Datos de la tarjeta';
+        seccionTarjeta.append(
+            h4Tarjeta,
+            crearCampo('co-num-tarjeta',   'Número de tarjeta (16 dígitos)', 'text',  false),
+            crearCampo('co-vencimiento',   'Fecha de vencimiento (MM/AA)',    'text',  false),
+            crearCampo('co-cvv',           'Código de seguridad (CVV)',       'text',  false),
+            crearCampo('co-titular',       'Nombre del titular',              'text',  false)
+        );
+        
+        // Mostrar/ocultar sección de tarjeta y cuotas según método
         campoMetodo.querySelector('select').addEventListener('change', function() {
+            const esTarjeta = this.value === 'credito' || this.value === 'debito';
+            seccionTarjeta.classList.toggle('oculto', !esTarjeta);
             campoCuotas.classList.toggle('oculto', this.value !== 'credito');
+            // Marcar campos de tarjeta como requeridos dinámicamente
+            seccionTarjeta.querySelectorAll('input').forEach(function(inp) {
+                inp.required = esTarjeta;
+            });
         });
         
-        secPago.append(h4Pago, campoMetodo, campoCuotas);
+        secPago.append(h4Pago, campoMetodo, seccionTarjeta, campoCuotas);
         
         // Mensaje de error de validación
         const errorMsg = document.createElement('p');
@@ -1219,8 +1198,11 @@ const VenomStore = (function() {
             if (!campo.valor) {
                 hayErrores = true;
                 const input = form.querySelector(campo.selector);
-                if (input && input.closest('.checkout-campo')) {
-                    input.closest('.checkout-campo').classList.add('campo-error');
+                if (input) {
+                    input.setAttribute('aria-invalid', 'true');
+                    if (input.closest('.checkout-campo')) {
+                        input.closest('.checkout-campo').classList.add('campo-error');
+                    }
                 }
             }
         });
@@ -1254,10 +1236,10 @@ const VenomStore = (function() {
     // ========================================
     // "evitar contaminar window"
     return {
-        init: init,
-        renderCarrito: renderCarrito,
-        actualizarContador: actualizarContador,
-        mostrarToastPublico: mostrarToast
+        init,
+        renderCarrito,
+        actualizarContador,
+        mostrarToastPublico: mostrarToast   // nombre distinto → no se puede abreviar
     };
     
 })();
@@ -1265,48 +1247,60 @@ const VenomStore = (function() {
 
 // ========================================
 // INICIALIZAR + EVENTOS LOGIN
-// Se usa DOMContentLoaded porque los scripts tienen defer:
-// garantiza que el DOM está listo, sin esperar imágenes/fuentes.
-// togglePassword vive aquí dentro para no contaminar el scope global.
+// Los scripts usan el atributo defer → el DOM ya está construido cuando se ejecutan.
+// DOMContentLoaded sería redundante aquí, por lo que se llama directamente.
+// El bloque se envuelve en IIFE para no contaminar el scope global.
 // ========================================
 
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // Inicializar la aplicación
-    VenomStore.init();
-    
-    // --- Toggle mostrar/ocultar contraseña (dentro del closure, no global) ---
-    function togglePassword() {
-        const passwordInput = document.getElementById('loginPassword');
-        const eyeIcon = document.getElementById('eyeIcon');
+VenomStore.init();
+
+(function() {
+
+    // --- Toggle mostrar/ocultar contraseña (sin innerHTML) ---
+    function alternarPassword() {
+        const inputPassword = document.getElementById('loginPassword');
+        const iconoOjo = document.getElementById('eyeIcon');
         
-        if (passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-            eyeIcon.innerHTML = '<path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z"/><path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829"/><path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z"/>';
+        // Limpiar paths anteriores del SVG
+        iconoOjo.textContent = '';
+        
+        if (inputPassword.type === 'password') {
+            inputPassword.type = 'text';
+            // Ojo tachado (password visible)
+            iconoOjo.append(
+                crearPathSVG('M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z'),
+                crearPathSVG('M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829'),
+                crearPathSVG('M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z')
+            );
         } else {
-            passwordInput.type = 'password';
-            eyeIcon.innerHTML = '<path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>';
+            inputPassword.type = 'password';
+            // Ojo normal (password oculto)
+            iconoOjo.append(
+                crearPathSVG('M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z'),
+                crearPathSVG('M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0')
+            );
         }
     }
     
     // Adjuntar evento al botón con addEventListener (sin onclick en el HTML)
-    const btnTogglePassword = document.getElementById('btnTogglePassword');
-    if (btnTogglePassword) {
-        btnTogglePassword.addEventListener('click', togglePassword);
+    const btnAlternarPassword = document.getElementById('btnTogglePassword');
+    if (btnAlternarPassword) {
+        btnAlternarPassword.addEventListener('click', alternarPassword);
     }
     
     // --- Submit del formulario login (maquetado) ---
-    const loginForm = document.getElementById('loginForm');
-    if (loginForm) {
+    const formularioLogin = document.getElementById('loginForm');
+    if (formularioLogin) {
 
         // Validación en vivo: quita el error cuando el usuario escribe
-        ['loginEmail', 'loginPassword'].forEach(function(id) {
-            const input = document.getElementById(id);
+        ['loginEmail', 'loginPassword'].forEach(function(idCampo) {
+            const input = document.getElementById(idCampo);
             if (input) {
                 input.addEventListener('input', function() {
                     const grupo = this.closest('.form-group');
                     if (grupo && this.value.trim()) {
                         grupo.classList.remove('campo-error');
+                        this.removeAttribute('aria-invalid');
                         const msg = grupo.querySelector('.login-error-msg');
                         if (msg) msg.remove();
                     }
@@ -1314,29 +1308,32 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        loginForm.addEventListener('submit', function(e) {
+        formularioLogin.addEventListener('submit', function(e) {
             e.preventDefault();
 
-            const emailInput    = document.getElementById('loginEmail');
-            const passwordInput = document.getElementById('loginPassword');
+            const inputEmail    = document.getElementById('loginEmail');
+            const inputPassword = document.getElementById('loginPassword');
             let hayErrores = false;
 
             // Limpiar errores previos
-            loginForm.querySelectorAll('.form-group').forEach(function(g) {
+            formularioLogin.querySelectorAll('.form-group').forEach(function(g) {
                 g.classList.remove('campo-error');
                 const msg = g.querySelector('.login-error-msg');
                 if (msg) msg.remove();
             });
+            formularioLogin.querySelectorAll('input').forEach(function(inp) {
+                inp.removeAttribute('aria-invalid');
+            });
 
             // Validar email
-            if (!emailInput.value.trim()) {
-                marcarErrorLogin(emailInput, 'El email es obligatorio');
+            if (!inputEmail.value.trim()) {
+                marcarErrorLogin(inputEmail, 'El email es obligatorio');
                 hayErrores = true;
             }
 
             // Validar password
-            if (!passwordInput.value.trim()) {
-                marcarErrorLogin(passwordInput, 'La contraseña es obligatoria');
+            if (!inputPassword.value.trim()) {
+                marcarErrorLogin(inputPassword, 'La contraseña es obligatoria');
                 hayErrores = true;
             }
 
@@ -1344,14 +1341,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Éxito: cerrar modal y mostrar toast
             const modalEl = document.getElementById('modalLogin');
-            const modalInstance = bootstrap.Modal.getInstance(modalEl);
-            if (modalInstance) modalInstance.hide();
+            const instanciaModal = bootstrap.Modal.getInstance(modalEl);
+            if (instanciaModal) instanciaModal.hide();
             VenomStore.mostrarToastPublico('✅ Sesión iniciada correctamente');
         });
     }
 
     /**
-     * Marca un campo del login con error visual y mensaje DOM.
+     * Marca un campo del login con error visual, mensaje DOM y aria-invalid.
      * @param {HTMLElement} input
      * @param {string} mensaje
      */
@@ -1359,9 +1356,11 @@ document.addEventListener('DOMContentLoaded', function() {
         const grupo = input.closest('.form-group');
         if (!grupo) return;
         grupo.classList.add('campo-error');
+        input.setAttribute('aria-invalid', 'true');
         const msg = document.createElement('span');
         msg.className = 'login-error-msg';
         msg.textContent = mensaje;
         grupo.append(msg);
     }
-});
+
+})();

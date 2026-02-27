@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ========================================
  * PRODUCTOS.JS - DATOS DE PRODUCTOS
  * ========================================
@@ -53,9 +53,12 @@ class Producto {
         this.descripcion = descripcion || 'Sin descripción';
         this.categoria = categoria || 'General';
         this.imagen = imagen;
-        // Galería: usar array provisto o generar fallback con imagen principal + logo
+        // Galería: construir rutas completas desde nombres de archivo.
+        // Si el valor ya incluye '/' (ej: 'img/logo-removebg-preview.png') se usa tal cual.
         this.imagenes = (imagenes && imagenes.length > 0)
-            ? imagenes
+            ? imagenes.map(function(nombreArchivo) {
+                return nombreArchivo.includes('/') ? nombreArchivo : CONFIG.RUTA_IMAGENES + nombreArchivo;
+              })
             : [CONFIG.RUTA_IMAGENES + imagen, 'img/logo-removebg-preview.png'];
     }
 
@@ -79,30 +82,22 @@ class Producto {
  */
 class ItemCarrito {
     /**
-     * @param {number}  id       - ID del producto
-     * @param {string}  nombre   - Nombre del producto
-     * @param {number}  precio   - Precio unitario
-     * @param {string}  imagen   - Ruta completa de la imagen
-     * @param {number}  cantidad - Unidades en el carrito
-     * @param {number}  stock    - Stock disponible del producto
+     * @param {Object}  producto  - Referencia completa al objeto producto
+     * @param {number}  cantidad  - Unidades en el carrito
      */
-    constructor(id, nombre, precio, imagen, cantidad, stock) {
-        this.id       = id;
-        this.nombre   = nombre;
-        this.precio   = precio;
-        this.imagen   = imagen;
+    constructor(producto, cantidad) {
+        this.producto = producto;
         this.cantidad = cantidad;
-        this.stock    = stock;
     }
 
     /** Calcula el subtotal de este ítem */
     get subtotal() {
-        return this.precio * this.cantidad;
+        return this.producto.precio * this.cantidad;
     }
 
     /** Incrementa la cantidad (hasta el stock disponible) */
     incrementar() {
-        if (this.cantidad < this.stock) this.cantidad++;
+        if (this.cantidad < this.producto.stock) this.cantidad++;
     }
 
     /** Disminuye la cantidad (mínimo 1) */
@@ -112,16 +107,23 @@ class ItemCarrito {
 
     /**
      * Convierte la instancia a un objeto plano para guardar en localStorage.
+     * Incluye la referencia completa al producto para centralizar los datos.
      * @returns {Object}
      */
     toPlainObject() {
+        const prod = this.producto;
         return {
-            id:       this.id,
-            nombre:   this.nombre,
-            precio:   this.precio,
-            imagen:   this.imagen,
-            cantidad: this.cantidad,
-            stock:    this.stock
+            producto: {
+                id:          prod.id,
+                nombre:      prod.nombre,
+                precio:      prod.precio,
+                stock:       prod.stock,
+                descripcion: prod.descripcion,
+                categoria:   prod.categoria,
+                imagen:      prod.imagen,
+                rutaImagen:  prod.rutaImagen || (CONFIG.RUTA_IMAGENES + prod.imagen)
+            },
+            cantidad: this.cantidad
         };
     }
 
@@ -131,7 +133,7 @@ class ItemCarrito {
      * @returns {ItemCarrito}
      */
     static fromPlainObject(obj) {
-        return new ItemCarrito(obj.id, obj.nombre, obj.precio, obj.imagen, obj.cantidad, obj.stock);
+        return new ItemCarrito(obj.producto, obj.cantidad);
     }
 }
 
@@ -153,7 +155,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Remera 100% algodón con estampado de alta calidad del simbionte. Disponible en negro.', 
         categoria: 'Ropa', 
         imagen: 'remera-venom.jpg',
-        imagenes: ['img/productos/remera-venom.jpg', 'img/productos/buzo-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['remera-venom.jpg', 'buzo-venom.jpg', 'img/logo-removebg-preview.png']
     },
     { 
         id: 2, 
@@ -163,7 +165,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Poster de alta resolución en papel fotográfico premium. Perfecto para decorar tu espacio.', 
         categoria: 'Decoración', 
         imagen: 'poster2.jpg',
-        imagenes: ['img/productos/poster2.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['poster2.jpg', 'img/logo-removebg-preview.png']
     },
     { 
         id: 3, 
@@ -173,7 +175,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Taza de cerámica con diseño del simbionte. Apta para microondas y lavavajillas.', 
         categoria: 'Accesorios', 
         imagen: 'taza-venom.jpg',
-        imagenes: ['img/productos/taza-venom.jpg', 'img/productos/llavero-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['taza-venom.jpg', 'llavero-venom.jpg', 'img/logo-removebg-preview.png']
     },
     { 
         id: 4, 
@@ -183,7 +185,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Llavero metálico con el logo de Venom. Acabado premium con cadena resistente.', 
         categoria: 'Accesorios', 
         imagen: 'llavero-venom.jpg',
-        imagenes: ['img/productos/llavero-venom.jpg', 'img/productos/taza-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['llavero-venom.jpg', 'taza-venom.jpg', 'img/logo-removebg-preview.png']
     },
     { 
         id: 5, 
@@ -193,7 +195,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Figura articulada de colección con accesorios intercambiables y base de exhibición.', 
         categoria: 'Coleccionables', 
         imagen: 'figura-venom.jpg',
-        imagenes: ['img/productos/figura-venom.jpg', 'img/productos/funko-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['figura-venom.jpg', 'funko-venom.jpg', 'img/logo-removebg-preview.png']
     },
     { 
         id: 6, 
@@ -203,7 +205,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Pack con ambas películas de Venom en formato físico con contenido extra exclusivo.', 
         categoria: 'Peliculas', 
         imagen: 'dvd-venom.jpg',
-        imagenes: ['img/productos/dvd-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['dvd-venom.jpg', 'img/logo-removebg-preview.png']
     },
     { 
         id: 7, 
@@ -213,7 +215,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Gorra ajustable con bordado del simbionte en 3D. Talle único con cierre snapback.', 
         categoria: 'Ropa', 
         imagen: 'gorra-venom.jpg',
-        imagenes: ['img/productos/gorra-venom.jpg', 'img/productos/remera-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['gorra-venom.jpg', 'remera-venom.jpg', 'img/logo-removebg-preview.png']
     },
     { 
         id: 8, 
@@ -223,7 +225,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Mochila resistente al agua con compartimento para laptop 15". Diseño exclusivo del simbionte.', 
         categoria: 'Accesorios', 
         imagen: 'mochila-venom.jpg',
-        imagenes: ['img/productos/mochila-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['mochila-venom.jpg', 'img/logo-removebg-preview.png']
     },
     { 
         id: 9, 
@@ -233,7 +235,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Figura Funko Pop oficial de Venom. Edición especial con acabado brillante.', 
         categoria: 'Coleccionables', 
         imagen: 'funko-venom.jpg',
-        imagenes: ['img/productos/funko-venom.jpg', 'img/productos/figura-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['funko-venom.jpg', 'figura-venom.jpg', 'img/logo-removebg-preview.png']
     },
     { 
         id: 10, 
@@ -243,7 +245,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Buzo canguro con capucha y estampado frontal del simbionte. Interior de algodón suave.', 
         categoria: 'Ropa', 
         imagen: 'buzo-venom.jpg',
-        imagenes: ['img/productos/buzo-venom.jpg', 'img/productos/gorra-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['buzo-venom.jpg', 'gorra-venom.jpg', 'img/logo-removebg-preview.png']
     },
     {
         id: 11,
@@ -253,7 +255,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Impresión artística en tela estirada sobre bastidor de madera. Estilo gallery wrap, listo para colgar.',
         categoria: 'Decoración',
         imagen: 'canvas-venom.jpg',
-        imagenes: ['img/productos/canvas-venom.jpg', 'img/productos/canvas-venom2.jpg', 'img/productos/canvas-venom3.jpg']
+        imagenes: ['canvas-venom.jpg', 'canvas-venom2.jpg', 'canvas-venom3.jpg']
     },
     {
         id: 12,
@@ -263,7 +265,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Lámpara de escritorio con luz LED regulable y diseño del simbionte. Perfecta para el cuarto gamer.',
         categoria: 'Decoración',
         imagen: 'lampara-venom.jpg',
-        imagenes: ['img/productos/lampara-venom.jpg', 'img/productos/lampara-venom2.jpg', 'img/productos/lampara-venom3.jpg']
+        imagenes: ['lampara-venom.jpg', 'lampara-venom2.jpg', 'lampara-venom3.jpg']
     },
     {
         id: 13,
@@ -273,7 +275,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Reloj de pared con diseño de la cara del simbionte. Mecanismo silencioso. Diámetro 30cm.',
         categoria: 'Decoración',
         imagen: 'reloj-venom.jpg',
-        imagenes: ['img/productos/reloj-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['reloj-venom.jpg', 'img/logo-removebg-preview.png']
     },
     {
         id: 14,
@@ -283,7 +285,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Alfombra antideslizante con el símbolo del simbionte. Material suave y lavable. Ideal para escritorio o habitación.',
         categoria: 'Decoración',
         imagen: 'alfombra-venom.jpg',
-        imagenes: ['img/productos/alfombra-venom.jpg']
+        imagenes: ['alfombra-venom.jpg']
     },
     {
         id: 15,
@@ -293,7 +295,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Pack de 20 vinilos decorativos resistentes al agua. Ideales para paredes, notebooks, autos y más.',
         categoria: 'Decoración',
         imagen: 'stickers-venom.jpg',
-        imagenes: ['img/productos/stickers-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['stickers-venom.jpg', 'img/logo-removebg-preview.png']
     },
     {
         id: 16,
@@ -303,7 +305,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Funda de almohadón con estampado sublimado del simbionte. Incluye relleno antialérgico. 45x45cm.',
         categoria: 'Decoración',
         imagen: 'cojin-venom.jpg',
-        imagenes: ['img/productos/cojin-venom.jpg', 'img/productos/cojin-venom2.jpg']
+        imagenes: ['cojin-venom.jpg', 'cojin-venom2.jpg']
     },
     {
         id: 17,
@@ -313,7 +315,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Busto decorativo de Venom en resina pintada a mano. Pieza única para exhibir en repisas o estantes.',
         categoria: 'Decoración',
         imagen: 'busto-venom.jpg',
-        imagenes: ['img/productos/busto-venom.jpg', 'img/productos/escultura-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['busto-venom.jpg', 'escultura-venom.jpg', 'img/logo-removebg-preview.png']
     },
     {
         id: 18,
@@ -323,7 +325,7 @@ const DATOS_PRODUCTOS = [
         descripcion: 'Marco para foto de resina con detalles del simbionte en los bordes. Apto para foto 10x15cm.',
         categoria: 'Decoración',
         imagen: 'marco-venom.jpg',
-        imagenes: ['img/productos/marco-venom.jpg', 'img/logo-removebg-preview.png']
+        imagenes: ['marco-venom.jpg', 'img/logo-removebg-preview.png']
     }
 ];
 
@@ -356,9 +358,8 @@ const productos = DATOS_PRODUCTOS.map(data =>
 // window.productos es un dato compartido entre scripts (no una función),
 // necesario para que main.js y detalle-producto.js accedan al catálogo.
 // La alternativa (ES Modules) requiere servidor HTTP y no funciona con file://.
-window.productos = productos;
-
-console.log('✅ Productos cargados:', productos.length);
+window.productos    = productos;
+window.ItemCarrito  = ItemCarrito;
 
 
 // ============================================

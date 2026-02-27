@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ========================================
  * DETALLE DE PRODUCTO - VENOM STORE
  * ========================================
@@ -9,16 +9,16 @@
  * Proyecto: FINAL DE PROGRAMACIÓN I - Venom Store
  * Fecha: 2025
  * ========================================
- * 
- * NOTA SOBRE innerHTML:
- * Se utiliza innerHTML SOLO para contenido estático (SVGs, texto hardcodeado).
- * NO hay datos del usuario inyectados, por lo tanto NO hay riesgo de XSS.
- * Para estructuras complejas como SVGs, innerHTML es más legible y mantenible
- * que crear cada elemento con DOM API (createElement, setAttribute, etc.).
- * ========================================
  */
 
 'use strict';
+
+// Auxiliar reusable: crea un <path> SVG con el d especificado (sin innerHTML).
+function crearPathSVG(d) {
+    const ruta = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    ruta.setAttribute('d', d);
+    return ruta;
+}
 
 // ========================================
 // MÓDULO DETALLE PRODUCTO (IIFE)
@@ -139,7 +139,7 @@ const DetalleProducto = (function() {
         // Indicador de navegación con teclado (UX)
         const keyHint = document.createElement('p');
         keyHint.className = 'galeria-key-hint';
-        keyHint.textContent = '← → para cambiar foto';
+        keyHint.textContent = '? ? para cambiar foto';
         
         galeria.append(imgPrincipal, thumbsDiv, keyHint);
         colGaleria.append(galeria);
@@ -162,21 +162,25 @@ const DetalleProducto = (function() {
         titulo.textContent = producto.nombre;
         
         // Precio
-        // NOTA: Se usa innerHTML para contenido estático (no hay datos del usuario).
-        // Los valores son numéricos del sistema, no hay riesgo de XSS.
-        // Para SVGs complejos y estructuras estáticas, innerHTML es más legible.
         const precioDiv = document.createElement('div');
         precioDiv.className = 'producto-precio';
-        precioDiv.innerHTML = '$' + producto.precio.toLocaleString('es-AR') +
-            '<span class="producto-precio-anterior">$' + Math.round(producto.precio * 1.2).toLocaleString('es-AR') + '</span>';
+        const spanPrecioAnterior = document.createElement('span');
+        spanPrecioAnterior.className = 'producto-precio-anterior';
+        spanPrecioAnterior.textContent = '$' + Math.round(producto.precio * 1.2).toLocaleString('es-AR');
+        precioDiv.append(document.createTextNode('$' + producto.precio.toLocaleString('es-AR') + ' '), spanPrecioAnterior);
         
         // Stock
         const stockDiv = document.createElement('div');
         stockDiv.className = 'producto-stock ' + stockClase;
-        stockDiv.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">' +
-            '<path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>' +
-            '<path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/>' +
-            '</svg> ' + stockTexto;
+        const svgStock = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svgStock.setAttribute('width', '16'); svgStock.setAttribute('height', '16');
+        svgStock.setAttribute('fill', 'currentColor'); svgStock.setAttribute('viewBox', '0 0 16 16');
+        svgStock.setAttribute('aria-hidden', 'true');
+        svgStock.append(
+            crearPathSVG('M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z'),
+            crearPathSVG('M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z')
+        );
+        stockDiv.append(svgStock, document.createTextNode(' ' + stockTexto));
         
         // Descripción
         const descripcion = document.createElement('p');
@@ -197,7 +201,7 @@ const DetalleProducto = (function() {
         const btnRestar = document.createElement('button');
         btnRestar.className = 'btn-cantidad';
         btnRestar.id = 'btn-restar';
-        btnRestar.textContent = '−';
+        btnRestar.textContent = '-';
         btnRestar.disabled = producto.stock === 0;
         
         const cantidadSpan = document.createElement('span');
@@ -219,41 +223,58 @@ const DetalleProducto = (function() {
         btnAgregar.className = 'btn-agregar-carrito';
         btnAgregar.id = 'btn-agregar-detalle';
         btnAgregar.disabled = producto.stock === 0;
-        btnAgregar.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">' +
-            '<path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5z"/>' +
-            '</svg> ' + (producto.stock === 0 ? 'SIN STOCK' : 'AGREGAR AL CARRITO');
+        const svgBtnAgregar = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svgBtnAgregar.setAttribute('width', '24'); svgBtnAgregar.setAttribute('height', '24');
+        svgBtnAgregar.setAttribute('fill', 'currentColor'); svgBtnAgregar.setAttribute('viewBox', '0 0 16 16');
+        svgBtnAgregar.setAttribute('aria-hidden', 'true');
+        svgBtnAgregar.append(crearPathSVG('M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5z'));
+        btnAgregar.append(svgBtnAgregar, document.createTextNode(' ' + (producto.stock === 0 ? 'SIN STOCK' : 'AGREGAR AL CARRITO')));
         
         // Botón volver
         const btnVolver = document.createElement('a');
         btnVolver.href = 'index.html#productos';
         btnVolver.className = 'btn-volver';
-        btnVolver.textContent = '← Volver a Productos';
+        btnVolver.textContent = '? Volver a Productos';
         
         // Características
         const caracteristicasDiv = document.createElement('div');
         caracteristicasDiv.className = 'producto-caracteristicas';
-        caracteristicasDiv.innerHTML = '<h2 class="caracteristicas-titulo">Características</h2>' +
-            '<ul class="caracteristicas-lista">' +
-            '<li>Producto oficial Marvel</li>' +
-            '<li>Materiales de alta calidad</li>' +
-            '<li>Envío a todo el país</li>' +
-            '<li>Garantía de 30 días</li>' +
-            '</ul>';
+        const h2Caract = document.createElement('h2');
+        h2Caract.className = 'caracteristicas-titulo';
+        h2Caract.textContent = 'Características';
+        const ulCaract = document.createElement('ul');
+        ulCaract.className = 'caracteristicas-lista';
+        ['Producto oficial Marvel', 'Materiales de alta calidad', 'Envío a todo el país', 'Garantía de 30 días'].forEach(function(texto) {
+            const li = document.createElement('li');
+            li.textContent = texto;
+            ulCaract.append(li);
+        });
+        caracteristicasDiv.append(h2Caract, ulCaract);
         
         // Métodos de pago
         const metodosDiv = document.createElement('div');
         metodosDiv.className = 'metodos-pago';
-        metodosDiv.innerHTML = '<h3 class="metodos-titulo">' +
-            '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">' +
-            '<path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2.5 1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-2zm0 3a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5zm0 2a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1h-1zm3 0a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1h-1zm3 0a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1h-1zm3 0a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1h-1z"/>' +
-            '</svg> Medios de Pago</h3>' +
-            '<div class="metodos-iconos">' +
-            '<div class="metodo-icono">VISA</div>' +
-            '<div class="metodo-icono">MC</div>' +
-            '<div class="metodo-icono">AMEX</div>' +
-            '<div class="metodo-icono">MP</div>' +
-            '</div>' +
-            '<div class="cuotas-info">💳 Hasta <strong>12 cuotas sin interés</strong> con tarjetas seleccionadas</div>';
+        const h3Metodos = document.createElement('h3');
+        h3Metodos.className = 'metodos-titulo';
+        const svgPago = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svgPago.setAttribute('width', '20'); svgPago.setAttribute('height', '20');
+        svgPago.setAttribute('fill', 'currentColor'); svgPago.setAttribute('viewBox', '0 0 16 16');
+        svgPago.setAttribute('aria-hidden', 'true');
+        svgPago.append(crearPathSVG('M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2.5 1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-2zm0 3a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5zm0 2a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1h-1zm3 0a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1h-1zm3 0a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1h-1zm3 0a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1h-1z'));
+        h3Metodos.append(svgPago, document.createTextNode(' Medios de Pago'));
+        const divIconosMetodos = document.createElement('div');
+        divIconosMetodos.className = 'metodos-iconos';
+        ['VISA', 'MC', 'AMEX', 'MP'].forEach(function(nombre) {
+            const div = document.createElement('div');
+            div.className = 'metodo-icono'; div.textContent = nombre;
+            divIconosMetodos.append(div);
+        });
+        const divCuotas = document.createElement('div');
+        divCuotas.className = 'cuotas-info';
+        const strongCuotas = document.createElement('strong');
+        strongCuotas.textContent = '12 cuotas sin interés';
+        divCuotas.append(document.createTextNode('💳 Hasta '), strongCuotas, document.createTextNode(' con tarjetas seleccionadas'));
+        metodosDiv.append(h3Metodos, divIconosMetodos, divCuotas);
         
         // Armar info
         infoDiv.append(categoria, titulo, precioDiv, stockDiv, descripcion, 
@@ -294,7 +315,7 @@ const DetalleProducto = (function() {
             });
         }
         
-        // Navegación por teclado en la galería (← →)
+        // Navegación por teclado en la galería (? ?)
         initTeclado();
     }
     
@@ -309,7 +330,7 @@ const DetalleProducto = (function() {
     /**
      * Navegación por teclado para la galería.
      * Cumple requisito: detección de teclado donde se pueda implementar.
-     * ← imagen anterior   → imagen siguiente
+     * ? imagen anterior   ? imagen siguiente
      */
     function initTeclado() {
         document.addEventListener('keydown', function(e) {
@@ -362,27 +383,17 @@ const DetalleProducto = (function() {
         // Obtener carrito
         let carrito = obtenerCarrito();
         
-        // Buscar si ya existe
+        // Buscar si ya existe (nuevo formato: item.producto.id)
         const itemExistente = carrito.find(function(item) {
-            return item.id === producto.id;
+            return item.producto && item.producto.id === producto.id;
         });
         
         if (itemExistente) {
             const nuevaCantidad = itemExistente.cantidad + cantidad;
-            if (nuevaCantidad <= producto.stock) {
-                itemExistente.cantidad = nuevaCantidad;
-            } else {
-                itemExistente.cantidad = producto.stock;
-            }
+            itemExistente.cantidad = Math.min(nuevaCantidad, producto.stock);
         } else {
-            carrito.push({
-                id: producto.id,
-                nombre: producto.nombre,
-                precio: producto.precio,
-                imagen: producto.rutaImagen || producto.imagen,
-                cantidad: Math.min(cantidad, producto.stock),
-                stock: producto.stock
-            });
+            const nuevoItem = new window.ItemCarrito(producto, Math.min(cantidad, producto.stock));
+            carrito.push(nuevoItem.toPlainObject());
         }
         
         guardarCarrito(carrito);
@@ -517,6 +528,5 @@ const DetalleProducto = (function() {
 // INICIALIZAR
 // ========================================
 
-document.addEventListener('DOMContentLoaded', function() {
-    DetalleProducto.init();
-});
+// Scripts usan defer ? el DOM ya está listo cuando se ejecutan. DOMContentLoaded sería redundante.
+DetalleProducto.init();

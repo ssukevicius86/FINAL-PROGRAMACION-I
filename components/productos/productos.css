@@ -164,3 +164,18 @@
     position: relative;
     z-index: 2;
 }
+
+/* Badge de categoría: separación con el botón de agregar */
+.producto-categoria-badge {
+    display: inline-block;
+    background: rgba(199, 55, 44, 0.25);
+    color: var(--color-rojo-brillante);
+    border: 1px solid rgba(199, 55, 44, 0.4);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    padding: 3px 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: auto;
+    margin-bottom: 12px;
+}
