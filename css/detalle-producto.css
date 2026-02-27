@@ -51,6 +51,8 @@ body::-webkit-scrollbar-thumb:hover {
     background: rgba(25, 18, 17, 0.95) !important;
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--color-rojo-oscuro);
+    padding-top: 14px;
+    padding-bottom: 14px;
 }
 
 
@@ -63,20 +65,36 @@ body::-webkit-scrollbar-thumb:hover {
 
 .brand-text {
     font-weight: 700;
-    font-size: 1.3rem;
+    font-size: 1.6rem;
     color: var(--color-rojo-brillante);
     letter-spacing: 2px;
 }
 
-.nav-link {
+.bg-venom .nav-link {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    font-size: 1.15rem !important;
+    padding: 10px 16px !important;
     color: var(--color-blanco) !important;
     transition: color 0.3s ease;
 }
 
-.nav-link:hover {
+.bg-venom .nav-link svg,
+.bg-venom .nav-link img {
+    flex-shrink: 0;
+}
+
+.bg-venom .navbar-nav {
+    align-items: center;
+}
+
+.bg-venom .nav-link svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+.bg-venom .nav-link:hover {
     color: var(--color-rojo-brillante) !important;
 }
 
@@ -512,81 +530,7 @@ main.container {
     font-weight: 700;
 }
 
-/* FOOTER */
-.footer-venom {
-    background: rgba(25, 18, 17, 0.98);
-    padding: 40px 0 20px;
-    border-top: 2px solid var(--color-rojo-oscuro);
-    margin-top: 50px;
-}
-
-.footer-logo {
-    width: 60px;
-    margin-bottom: 10px;
-}
-
-.footer-tagline {
-    color: var(--color-gris-suave);
-    font-size: 0.9rem;
-}
-
-.footer-titulo {
-    display: block;
-    color: var(--color-blanco);
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
-}
-
-.footer-links {
-    list-style: none;
-    padding: 0;
-}
-
-.footer-links li {
-    margin-bottom: 8px;
-}
-
-.footer-links a {
-    color: var(--color-gris-suave);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.footer-links a:hover {
-    color: var(--color-rojo-brillante);
-}
-
-.footer-alumno {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    justify-content: flex-end;
-}
-
-.footer-foto {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--color-rojo-oscuro);
-}
-
-.footer-datos {
-    text-align: left;
-}
-
-.footer-datos p {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--color-gris-suave);
-}
-
-.copyright {
-    color: var(--color-gris-medio);
-    font-size: 0.85rem;
-}
+/* FOOTER — estilos movidos a css/base.css para compartirlos en todas las páginas */
 
 /* MODAL */
 .modal-content {
