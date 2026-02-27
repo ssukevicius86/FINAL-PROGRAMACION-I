@@ -39,6 +39,7 @@
 <body>
 
     <!-- NAVBAR MOBILE/TABLET (Bootstrap Colapsable) -->
+    <header>
     <nav class="navbar navbar-dark navbar-mobile fixed-top">
         <div class="container-fluid">
             <!-- Logo a la izquierda -->
@@ -78,6 +79,7 @@
             </div>
         </div>
     </nav>
+    </header>
 
     <!-- CONTENIDO PRINCIPAL -->
     <main>
@@ -129,7 +131,7 @@
         <div class="content-center">
             
             <!-- HOME -->
-            <div class="content-section active" id="content-home">
+            <section class="content-section active" id="content-home">
                 <div id="carouselVenom" class="carousel slide" data-bs-ride="carousel">
                     <div class="carousel-indicators">
                         <button type="button" data-bs-target="#carouselVenom" data-bs-slide-to="0" class="active"></button>
@@ -191,23 +193,23 @@
 
                 <h2 class="section-title">Productos Destacados</h2>
                 <div id="productos-destacados-home"></div>
-            </div>
+            </section>
 
             <!-- PRODUCTOS -->
-            <div class="content-section" id="content-productos">
+            <section class="content-section" id="content-productos">
                 <h2 class="content-title">PRODUCTOS</h2>
                 <p class="content-subtitle">Colección completa del simbionte</p>
                 <!-- Filtros de categoría: se rellenan dinámicamente desde main.js -->
                 <div id="filtros-wrapper"></div>
                 <div id="productos-grid"></div>
-            </div>
+            </section>
 
             <!-- OFERTAS -->
-            <div class="content-section" id="content-ofertas">
+            <section class="content-section" id="content-ofertas">
                 <h2 class="content-title">🔥 OFERTAS</h2>
                 <p class="content-subtitle">Promociones especiales del universo Venom</p>
                 <div id="ofertas-seccion"></div>
-            </div>
+            </section>
 
             <!-- CARRITO: se crea dinámicamente con JS al navegar a esta sección -->
             <!-- y se elimina del DOM al navegar a otra. Ver crearSeccionCarrito() en main.js -->
@@ -248,6 +250,10 @@
         </div>
     </main>
 
+    <footer class="footer-app">
+        <p>© 2025 Venom Store &mdash; final de Interacción con Dispositivos Móviles -IDM &mdash; Samanta Sukevicius</p>
+    </footer>
+
     <!-- MODALES -->
     
     <!-- Modal Login / Perfil -->
@@ -262,7 +268,7 @@
                     <!-- FORMULARIO LOGIN -->
                     <div class="login-card" id="login-form-container">
                         <div class="login-card-header">
-                            <img src="img/logo-removebg-preview.png" alt="Venom Logo" class="login-logo">
+                            <img src="img/iconos/logo-removebg-preview.png" alt="Venom Logo" class="login-logo">
                             <h3 class="login-title">INICIAR SESIÓN</h3>
                             <p class="login-subtitle">Accede a tu cuenta del simbionte</p>
                         </div>
@@ -370,7 +376,7 @@
                     <div class="ficha-alumno">
                         <h3>👩‍💻 DESARROLLADO POR</h3>
                         <div class="ficha-alumno-content">
-                            <img src="img/foto-personal.jpg" alt="Foto de Samanta Sukevicius" class="foto-alumno">
+                            <img src="img/perfil/foto-personal.jpg" alt="Foto de Samanta Sukevicius" class="foto-alumno">
                             <div class="datos-alumno">
                                 <p class="nombre-alumno"><strong>Samanta Sukevicius</strong></p>
                                 <ul class="lista-datos">

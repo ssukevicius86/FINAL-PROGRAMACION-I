@@ -1,12 +1,12 @@
-Ôªø/**
+/**
  * ========================================
  * DETALLE DE PRODUCTO - VENOM STORE
  * ========================================
- * Funcionalidad para la p√°gina de detalle del producto
+ * Funcionalidad para la p·gina de detalle del producto
  * Usa addEventListener (no onclick)
  * 
  * Autor: Samanta Sukevicius
- * Proyecto: FINAL DE PROGRAMACI√ìN I - Venom Store
+ * Proyecto: FINAL DE PROGRAMACI”N I - Venom Store
  * Fecha: 2025
  * ========================================
  */
@@ -21,16 +21,16 @@ function crearPathSVG(d) {
 }
 
 // ========================================
-// M√ìDULO DETALLE PRODUCTO (IIFE)
+// M”DULO DETALLE PRODUCTO (IIFE)
 // ========================================
 
 const DetalleProducto = (function() {
     
-    // Variables privadas del m√≥dulo
+    // Variables privadas del mÛdulo
     const LS_CLAVE_CARRITO = 'venomstore_carrito';
     let productoActual = null;
     let cantidadSeleccionada = 1;
-    let indiceGaleria = 0;   // √çndice de la foto activa (para navegaci√≥n con teclado)
+    let indiceGaleria = 0;   // Õndice de la foto activa (para navegaciÛn con teclado)
     
     
     // ========================================
@@ -47,7 +47,7 @@ const DetalleProducto = (function() {
     
     
     // ========================================
-    // INICIALIZACI√ìN
+    // INICIALIZACI”N
     // ========================================
     
     function init() {
@@ -89,7 +89,7 @@ const DetalleProducto = (function() {
             stockTexto = 'Sin stock';
         } else if (producto.stock <= 5) {
             stockClase = 'stock-bajo';
-            stockTexto = '¬°√öltimas ' + producto.stock + ' unidades!';
+            stockTexto = '°⁄ltimas ' + producto.stock + ' unidades!';
         }
         
         // Obtener la ruta correcta de la imagen
@@ -98,7 +98,7 @@ const DetalleProducto = (function() {
         // Limpiar contenedor
         container.textContent = '';
         
-        // GALER√çA
+        // GALERÕA
         const colGaleria = document.createElement('div');
         colGaleria.className = 'col-lg-6';
         
@@ -111,24 +111,24 @@ const DetalleProducto = (function() {
         imgPrincipal.className = 'producto-imagen-principal';
         imgPrincipal.id = 'imagen-principal';
         imgPrincipal.addEventListener('error', function() {
-            this.src = 'img/logo-removebg-preview.png';
+            this.src = 'img/iconos/logo-removebg-preview.png';
         });
         
         const thumbsDiv = document.createElement('div');
         thumbsDiv.className = 'galeria-thumbs';
         
-        // Galer√≠a din√°mica: usar producto.imagenes (array de rutas) ‚Äî bonus: m√∫ltiples fotos
+        // GalerÌa din·mica: usar producto.imagenes (array de rutas) ó bonus: m˙ltiples fotos
         const listaImagenes = (producto.imagenes && producto.imagenes.length > 0)
             ? producto.imagenes
-            : [imagenProducto, 'img/logo-removebg-preview.png'];
+            : [imagenProducto, 'img/iconos/logo-removebg-preview.png'];
         
         listaImagenes.forEach(function(srcImg, index) {
             const thumb = document.createElement('img');
             thumb.src = srcImg;
-            thumb.alt = producto.nombre + ' ‚Äî foto ' + (index + 1);
+            thumb.alt = producto.nombre + ' ó foto ' + (index + 1);
             thumb.className = 'galeria-thumb' + (index === 0 ? ' active' : '');
             thumb.addEventListener('error', function() {
-                this.src = 'img/logo-removebg-preview.png';
+                this.src = 'img/iconos/logo-removebg-preview.png';
             });
             thumb.addEventListener('click', function() {
                 cambiarImagen(this);
@@ -136,7 +136,7 @@ const DetalleProducto = (function() {
             thumbsDiv.append(thumb);
         });
         
-        // Indicador de navegaci√≥n con teclado (UX)
+        // Indicador de navegaciÛn con teclado (UX)
         const keyHint = document.createElement('p');
         keyHint.className = 'galeria-key-hint';
         keyHint.textContent = '? ? para cambiar foto';
@@ -151,12 +151,12 @@ const DetalleProducto = (function() {
         const infoDiv = document.createElement('div');
         infoDiv.className = 'producto-info';
         
-        // Categor√≠a
+        // CategorÌa
         const categoria = document.createElement('span');
         categoria.className = 'producto-categoria';
         categoria.textContent = producto.categoria;
         
-        // T√≠tulo
+        // TÌtulo
         const titulo = document.createElement('h1');
         titulo.className = 'producto-titulo';
         titulo.textContent = producto.nombre;
@@ -182,7 +182,7 @@ const DetalleProducto = (function() {
         );
         stockDiv.append(svgStock, document.createTextNode(' ' + stockTexto));
         
-        // Descripci√≥n
+        // DescripciÛn
         const descripcion = document.createElement('p');
         descripcion.className = 'producto-descripcion';
         descripcion.textContent = producto.descripcion;
@@ -218,7 +218,7 @@ const DetalleProducto = (function() {
         controles.append(btnRestar, cantidadSpan, btnSumar);
         cantidadSelector.append(cantidadLabel, controles);
         
-        // Bot√≥n agregar
+        // BotÛn agregar
         const btnAgregar = document.createElement('button');
         btnAgregar.className = 'btn-agregar-carrito';
         btnAgregar.id = 'btn-agregar-detalle';
@@ -230,28 +230,28 @@ const DetalleProducto = (function() {
         svgBtnAgregar.append(crearPathSVG('M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5z'));
         btnAgregar.append(svgBtnAgregar, document.createTextNode(' ' + (producto.stock === 0 ? 'SIN STOCK' : 'AGREGAR AL CARRITO')));
         
-        // Bot√≥n volver
+        // BotÛn volver
         const btnVolver = document.createElement('a');
         btnVolver.href = 'index.html#productos';
         btnVolver.className = 'btn-volver';
         btnVolver.textContent = '? Volver a Productos';
         
-        // Caracter√≠sticas
+        // CaracterÌsticas
         const caracteristicasDiv = document.createElement('div');
         caracteristicasDiv.className = 'producto-caracteristicas';
         const h2Caract = document.createElement('h2');
         h2Caract.className = 'caracteristicas-titulo';
-        h2Caract.textContent = 'Caracter√≠sticas';
+        h2Caract.textContent = 'CaracterÌsticas';
         const ulCaract = document.createElement('ul');
         ulCaract.className = 'caracteristicas-lista';
-        ['Producto oficial Marvel', 'Materiales de alta calidad', 'Env√≠o a todo el pa√≠s', 'Garant√≠a de 30 d√≠as'].forEach(function(texto) {
+        ['Producto oficial Marvel', 'Materiales de alta calidad', 'EnvÌo a todo el paÌs', 'GarantÌa de 30 dÌas'].forEach(function(texto) {
             const li = document.createElement('li');
             li.textContent = texto;
             ulCaract.append(li);
         });
         caracteristicasDiv.append(h2Caract, ulCaract);
         
-        // M√©todos de pago
+        // MÈtodos de pago
         const metodosDiv = document.createElement('div');
         metodosDiv.className = 'metodos-pago';
         const h3Metodos = document.createElement('h3');
@@ -272,8 +272,8 @@ const DetalleProducto = (function() {
         const divCuotas = document.createElement('div');
         divCuotas.className = 'cuotas-info';
         const strongCuotas = document.createElement('strong');
-        strongCuotas.textContent = '12 cuotas sin inter√©s';
-        divCuotas.append(document.createTextNode('üí≥ Hasta '), strongCuotas, document.createTextNode(' con tarjetas seleccionadas'));
+        strongCuotas.textContent = '12 cuotas sin interÈs';
+        divCuotas.append(document.createTextNode('?? Hasta '), strongCuotas, document.createTextNode(' con tarjetas seleccionadas'));
         metodosDiv.append(h3Metodos, divIconosMetodos, divCuotas);
         
         // Armar info
@@ -291,7 +291,7 @@ const DetalleProducto = (function() {
     // ========================================
     
     function initEventos() {
-        // Bot√≥n restar cantidad
+        // BotÛn restar cantidad
         const btnRestar = document.getElementById('btn-restar');
         if (btnRestar) {
             btnRestar.addEventListener('click', function() {
@@ -299,7 +299,7 @@ const DetalleProducto = (function() {
             });
         }
         
-        // Bot√≥n sumar cantidad
+        // BotÛn sumar cantidad
         const btnSumar = document.getElementById('btn-sumar');
         if (btnSumar) {
             btnSumar.addEventListener('click', function() {
@@ -307,7 +307,7 @@ const DetalleProducto = (function() {
             });
         }
         
-        // Bot√≥n agregar al carrito
+        // BotÛn agregar al carrito
         const btnAgregar = document.getElementById('btn-agregar-detalle');
         if (btnAgregar) {
             btnAgregar.addEventListener('click', function() {
@@ -315,7 +315,7 @@ const DetalleProducto = (function() {
             });
         }
         
-        // Navegaci√≥n por teclado en la galer√≠a (? ?)
+        // NavegaciÛn por teclado en la galerÌa (? ?)
         initTeclado();
     }
     
@@ -328,8 +328,8 @@ const DetalleProducto = (function() {
     }
     
     /**
-     * Navegaci√≥n por teclado para la galer√≠a.
-     * Cumple requisito: detecci√≥n de teclado donde se pueda implementar.
+     * NavegaciÛn por teclado para la galerÌa.
+     * Cumple requisito: detecciÛn de teclado donde se pueda implementar.
      * ? imagen anterior   ? imagen siguiente
      */
     function initTeclado() {
@@ -357,7 +357,7 @@ const DetalleProducto = (function() {
         
         let cantidad = cantidadSeleccionada + cambio;
         
-        // L√≠mites
+        // LÌmites
         if (cantidad < 1) cantidad = 1;
         if (cantidad > productoActual.stock) cantidad = productoActual.stock;
         
@@ -402,7 +402,7 @@ const DetalleProducto = (function() {
         // Mostrar modal
         const mensaje = document.getElementById('mensaje-agregado');
         if (mensaje) {
-            mensaje.textContent = '¬°' + producto.nombre + ' (x' + cantidad + ') fue agregado al carrito!';
+            mensaje.textContent = '°' + producto.nombre + ' (x' + cantidad + ') fue agregado al carrito!';
         }
         
         const modal = new bootstrap.Modal(document.getElementById('graciasModal'));
@@ -457,7 +457,7 @@ const DetalleProducto = (function() {
             img.src = producto.rutaImagen || producto.imagen;
             img.alt = producto.nombre;
             img.addEventListener('error', function() {
-                this.src = 'img/logo-removebg-preview.png';
+                this.src = 'img/iconos/logo-removebg-preview.png';
             });
             
             const info = document.createElement('div');
@@ -491,7 +491,7 @@ const DetalleProducto = (function() {
         col.className = 'col-12 text-center py-5';
         
         const h2 = document.createElement('h2');
-        h2.textContent = 'üï∑Ô∏è Producto no encontrado';
+        h2.textContent = '??? Producto no encontrado';
         
         const p = document.createElement('p');
         p.className = 'text-muted mb-4';
@@ -505,7 +505,7 @@ const DetalleProducto = (function() {
         col.append(h2, p, btn);
         container.append(col);
         
-        // Ocultar secci√≥n de relacionados usando clase CSS
+        // Ocultar secciÛn de relacionados usando clase CSS
         const relacionados = document.querySelector('.productos-relacionados');
         if (relacionados) {
             relacionados.classList.add('oculto');
@@ -514,7 +514,7 @@ const DetalleProducto = (function() {
     
     
     // ========================================
-    // API P√öBLICA
+    // API P⁄BLICA
     // ========================================
     
     return {
@@ -528,5 +528,5 @@ const DetalleProducto = (function() {
 // INICIALIZAR
 // ========================================
 
-// Scripts usan defer ? el DOM ya est√° listo cuando se ejecutan. DOMContentLoaded ser√≠a redundante.
+// Scripts usan defer ? el DOM ya est· listo cuando se ejecutan. DOMContentLoaded serÌa redundante.
 DetalleProducto.init();
