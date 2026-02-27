@@ -73,9 +73,6 @@ body::before {
     max-width: 1400px;
     margin-left: auto;
     margin-right: auto;
-}
-
-.content-section {
     display: none;
     padding: 40px;
     min-height: 100vh;
