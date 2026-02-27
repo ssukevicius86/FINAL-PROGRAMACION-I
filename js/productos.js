@@ -1,8 +1,8 @@
-/**
+Ôªø/**
  * ========================================
  * PRODUCTOS.JS - DATOS DE PRODUCTOS
  * ========================================
- * Contiene la informaciÛn de todos los productos
+ * Contiene la informaci√≥n de todos los productos
  * de la tienda Venom Store
  * 
  * Autor: Samanta Sukevicius
@@ -14,15 +14,15 @@
 'use strict';
 
 // ============================================
-// CONFIGURACI”N
+// CONFIGURACI√ìN
 // ============================================
 
 /**
- * ConfiguraciÛn global de la aplicaciÛn
+ * Configuraci√≥n global de la aplicaci√≥n
  */
 const CONFIG = {
     LS_CLAVE_CARRITO: 'venomstore_carrito',  // Clave para localStorage
-    RUTA_IMAGENES: 'img/productos/'           // Ruta base de im·genes
+    RUTA_IMAGENES: 'img/productos/'           // Ruta base de im√°genes
 };
 
 
@@ -36,24 +36,24 @@ const CONFIG = {
 class Producto {
     /**
      * Constructor del producto
-     * @param {number} id - ID ˙nico del producto
+     * @param {number} id - ID √∫nico del producto
      * @param {string} nombre - Nombre del producto
      * @param {number} precio - Precio en pesos argentinos
      * @param {number} stock - Cantidad disponible
-     * @param {string} descripcion - DescripciÛn del producto
-     * @param {string} categoria - CategorÌa (Ropa, Accesorios, etc.)
+     * @param {string} descripcion - Descripci√≥n del producto
+     * @param {string} categoria - Categor√≠a (Ropa, Accesorios, etc.)
      * @param {string} imagen - Nombre del archivo de imagen
-     * @param {string[]} imagenes - Array de rutas de im·genes para la galerÌa
+     * @param {string[]} imagenes - Array de rutas de im√°genes para la galer√≠a
      */
     constructor(id, nombre, precio, stock, descripcion, categoria, imagen, imagenes) {
         this.id = id;
         this.nombre = nombre;
         this.precio = precio;
         this.stock = stock;
-        this.descripcion = descripcion || 'Sin descripciÛn';
+        this.descripcion = descripcion || 'Sin descripci√≥n';
         this.categoria = categoria || 'General';
         this.imagen = imagen;
-        // GalerÌa: construir rutas completas desde nombres de archivo.
+        // Galer√≠a: construir rutas completas desde nombres de archivo.
         // Si el valor ya incluye '/' (ej: 'img/iconos/logo-removebg-preview.png') se usa tal cual.
         this.imagenes = (imagenes && imagenes.length > 0)
             ? imagenes.map(function(nombreArchivo) {
@@ -77,7 +77,7 @@ class Producto {
 // ============================================
 
 /**
- * Clase que representa un Ìtem dentro del carrito de compras.
+ * Clase que representa un √≠tem dentro del carrito de compras.
  * Cumple requisito: clases constructoras para elementos que se crean como instancias.
  */
 class ItemCarrito {
@@ -90,7 +90,7 @@ class ItemCarrito {
         this.cantidad = cantidad;
     }
 
-    /** Calcula el subtotal de este Ìtem */
+    /** Calcula el subtotal de este √≠tem */
     get subtotal() {
         return this.producto.precio * this.cantidad;
     }
@@ -100,7 +100,7 @@ class ItemCarrito {
         if (this.cantidad < this.producto.stock) this.cantidad++;
     }
 
-    /** Disminuye la cantidad (mÌnimo 1) */
+    /** Disminuye la cantidad (m√≠nimo 1) */
     decrementar() {
         if (this.cantidad > 1) this.cantidad--;
     }
@@ -144,7 +144,7 @@ class ItemCarrito {
 
 /**
  * Array con los datos de todos los productos
- * Cada objeto contiene la informaciÛn necesaria
+ * Cada objeto contiene la informaci√≥n necesaria
  */
 const DATOS_PRODUCTOS = [
     { 
@@ -152,7 +152,7 @@ const DATOS_PRODUCTOS = [
         nombre: 'Remera Venom Classic', 
         precio: 15990, 
         stock: 10, 
-        descripcion: 'Remera 100% algodÛn con estampado de alta calidad del simbionte. Disponible en negro.', 
+        descripcion: 'Remera 100% algod√≥n con estampado de alta calidad del simbionte. Disponible en negro.', 
         categoria: 'Ropa', 
         imagen: 'remera-venom.jpg',
         imagenes: ['remera-venom.jpg', 'buzo-venom.jpg', 'img/iconos/logo-removebg-preview.png']
@@ -162,17 +162,17 @@ const DATOS_PRODUCTOS = [
         nombre: 'Poster Venom 60x90cm', 
         precio: 8990, 
         stock: 5, 
-        descripcion: 'Poster de alta resoluciÛn en papel fotogr·fico premium. Perfecto para decorar tu espacio.', 
-        categoria: 'DecoraciÛn', 
+        descripcion: 'Poster de alta resoluci√≥n en papel fotogr√°fico premium. Perfecto para decorar tu espacio.', 
+        categoria: 'Decoraci√≥n', 
         imagen: 'poster2.jpg',
         imagenes: ['poster2.jpg', 'img/iconos/logo-removebg-preview.png']
     },
     { 
         id: 3, 
-        nombre: 'Taza Venom TÈrmica', 
+        nombre: 'Taza Venom T√©rmica', 
         precio: 6490, 
         stock: 20, 
-        descripcion: 'Taza de cer·mica con diseÒo del simbionte. Apta para microondas y lavavajillas.', 
+        descripcion: 'Taza de cer√°mica con dise√±o del simbionte. Apta para microondas y lavavajillas.', 
         categoria: 'Accesorios', 
         imagen: 'taza-venom.jpg',
         imagenes: ['taza-venom.jpg', 'llavero-venom.jpg', 'img/iconos/logo-removebg-preview.png']
@@ -182,7 +182,7 @@ const DATOS_PRODUCTOS = [
         nombre: 'Llavero Venom Metal', 
         precio: 3990, 
         stock: 8, 
-        descripcion: 'Llavero met·lico con el logo de Venom. Acabado premium con cadena resistente.', 
+        descripcion: 'Llavero met√°lico con el logo de Venom. Acabado premium con cadena resistente.', 
         categoria: 'Accesorios', 
         imagen: 'llavero-venom.jpg',
         imagenes: ['llavero-venom.jpg', 'taza-venom.jpg', 'img/iconos/logo-removebg-preview.png']
@@ -192,17 +192,17 @@ const DATOS_PRODUCTOS = [
         nombre: 'Figura Venom Deluxe 30cm', 
         precio: 45990, 
         stock: 15, 
-        descripcion: 'Figura articulada de colecciÛn con accesorios intercambiables y base de exhibiciÛn.', 
+        descripcion: 'Figura articulada de colecci√≥n con accesorios intercambiables y base de exhibici√≥n.', 
         categoria: 'Coleccionables', 
         imagen: 'figura-venom.jpg',
         imagenes: ['figura-venom.jpg', 'funko-venom.jpg', 'img/iconos/logo-removebg-preview.png']
     },
     { 
         id: 6, 
-        nombre: 'DVD Venom ColecciÛn', 
+        nombre: 'DVD Venom Colecci√≥n', 
         precio: 12990, 
         stock: 30, 
-        descripcion: 'Pack con ambas pelÌculas de Venom en formato fÌsico con contenido extra exclusivo.', 
+        descripcion: 'Pack con ambas pel√≠culas de Venom en formato f√≠sico con contenido extra exclusivo.', 
         categoria: 'Peliculas', 
         imagen: 'dvd-venom.jpg',
         imagenes: ['dvd-venom.jpg', 'img/iconos/logo-removebg-preview.png']
@@ -212,7 +212,7 @@ const DATOS_PRODUCTOS = [
         nombre: 'Gorra Venom Snapback', 
         precio: 9990, 
         stock: 12, 
-        descripcion: 'Gorra ajustable con bordado del simbionte en 3D. Talle ˙nico con cierre snapback.', 
+        descripcion: 'Gorra ajustable con bordado del simbionte en 3D. Talle √∫nico con cierre snapback.', 
         categoria: 'Ropa', 
         imagen: 'gorra-venom.jpg',
         imagenes: ['gorra-venom.jpg', 'remera-venom.jpg', 'img/iconos/logo-removebg-preview.png']
@@ -222,7 +222,7 @@ const DATOS_PRODUCTOS = [
         nombre: 'Mochila Venom Urban', 
         precio: 24990, 
         stock: 7, 
-        descripcion: 'Mochila resistente al agua con compartimento para laptop 15". DiseÒo exclusivo del simbionte.', 
+        descripcion: 'Mochila resistente al agua con compartimento para laptop 15". Dise√±o exclusivo del simbionte.', 
         categoria: 'Accesorios', 
         imagen: 'mochila-venom.jpg',
         imagenes: ['mochila-venom.jpg', 'img/iconos/logo-removebg-preview.png']
@@ -232,7 +232,7 @@ const DATOS_PRODUCTOS = [
         nombre: 'Funko Pop Venom #363', 
         precio: 18990, 
         stock: 25, 
-        descripcion: 'Figura Funko Pop oficial de Venom. EdiciÛn especial con acabado brillante.', 
+        descripcion: 'Figura Funko Pop oficial de Venom. Edici√≥n especial con acabado brillante.', 
         categoria: 'Coleccionables', 
         imagen: 'funko-venom.jpg',
         imagenes: ['funko-venom.jpg', 'figura-venom.jpg', 'img/iconos/logo-removebg-preview.png']
@@ -242,7 +242,7 @@ const DATOS_PRODUCTOS = [
         nombre: 'Buzo Venom Hoodie', 
         precio: 32990, 
         stock: 6, 
-        descripcion: 'Buzo canguro con capucha y estampado frontal del simbionte. Interior de algodÛn suave.', 
+        descripcion: 'Buzo canguro con capucha y estampado frontal del simbionte. Interior de algod√≥n suave.', 
         categoria: 'Ropa', 
         imagen: 'buzo-venom.jpg',
         imagenes: ['buzo-venom.jpg', 'gorra-venom.jpg', 'img/iconos/logo-removebg-preview.png']
@@ -252,18 +252,18 @@ const DATOS_PRODUCTOS = [
         nombre: 'Cuadro Canvas Venom',
         precio: 19990,
         stock: 8,
-        descripcion: 'ImpresiÛn artÌstica en tela estirada sobre bastidor de madera. Estilo gallery wrap, listo para colgar.',
-        categoria: 'DecoraciÛn',
+        descripcion: 'Impresi√≥n art√≠stica en tela estirada sobre bastidor de madera. Estilo gallery wrap, listo para colgar.',
+        categoria: 'Decoraci√≥n',
         imagen: 'canvas-venom.jpg',
         imagenes: ['canvas-venom.jpg', 'canvas-venom2.jpg', 'canvas-venom3.jpg']
     },
     {
         id: 12,
-        nombre: 'L·mpara LED Venom',
+        nombre: 'L√°mpara LED Venom',
         precio: 27990,
         stock: 10,
-        descripcion: 'L·mpara de escritorio con luz LED regulable y diseÒo del simbionte. Perfecta para el cuarto gamer.',
-        categoria: 'DecoraciÛn',
+        descripcion: 'L√°mpara de escritorio con luz LED regulable y dise√±o del simbionte. Perfecta para el cuarto gamer.',
+        categoria: 'Decoraci√≥n',
         imagen: 'lampara-venom.jpg',
         imagenes: ['lampara-venom.jpg', 'lampara-venom2.jpg', 'lampara-venom3.jpg']
     },
@@ -272,8 +272,8 @@ const DATOS_PRODUCTOS = [
         nombre: 'Reloj de Pared Venom',
         precio: 14990,
         stock: 12,
-        descripcion: 'Reloj de pared con diseÒo de la cara del simbionte. Mecanismo silencioso. Di·metro 30cm.',
-        categoria: 'DecoraciÛn',
+        descripcion: 'Reloj de pared con dise√±o de la cara del simbionte. Mecanismo silencioso. Di√°metro 30cm.',
+        categoria: 'Decoraci√≥n',
         imagen: 'reloj-venom.jpg',
         imagenes: ['reloj-venom.jpg', 'img/iconos/logo-removebg-preview.png']
     },
@@ -282,8 +282,8 @@ const DATOS_PRODUCTOS = [
         nombre: 'Alfombra Venom 60x90cm',
         precio: 22990,
         stock: 7,
-        descripcion: 'Alfombra antideslizante con el sÌmbolo del simbionte. Material suave y lavable. Ideal para escritorio o habitaciÛn.',
-        categoria: 'DecoraciÛn',
+        descripcion: 'Alfombra antideslizante con el s√≠mbolo del simbionte. Material suave y lavable. Ideal para escritorio o habitaci√≥n.',
+        categoria: 'Decoraci√≥n',
         imagen: 'alfombra-venom.jpg',
         imagenes: ['alfombra-venom.jpg']
     },
@@ -292,18 +292,18 @@ const DATOS_PRODUCTOS = [
         nombre: 'Set Stickers Venom x20',
         precio: 2990,
         stock: 50,
-        descripcion: 'Pack de 20 vinilos decorativos resistentes al agua. Ideales para paredes, notebooks, autos y m·s.',
-        categoria: 'DecoraciÛn',
+        descripcion: 'Pack de 20 vinilos decorativos resistentes al agua. Ideales para paredes, notebooks, autos y m√°s.',
+        categoria: 'Decoraci√≥n',
         imagen: 'stickers-venom.jpg',
         imagenes: ['stickers-venom.jpg', 'img/iconos/logo-removebg-preview.png']
     },
     {
         id: 16,
-        nombre: 'CojÌn Venom Premium',
+        nombre: 'Coj√≠n Venom Premium',
         precio: 11990,
         stock: 15,
-        descripcion: 'Funda de almohadÛn con estampado sublimado del simbionte. Incluye relleno antialÈrgico. 45x45cm.',
-        categoria: 'DecoraciÛn',
+        descripcion: 'Funda de almohad√≥n con estampado sublimado del simbionte. Incluye relleno antial√©rgico. 45x45cm.',
+        categoria: 'Decoraci√≥n',
         imagen: 'cojin-venom.jpg',
         imagenes: ['cojin-venom.jpg', 'cojin-venom2.jpg']
     },
@@ -312,8 +312,8 @@ const DATOS_PRODUCTOS = [
         nombre: 'Busto Venom Resina',
         precio: 38990,
         stock: 4,
-        descripcion: 'Busto decorativo de Venom en resina pintada a mano. Pieza ˙nica para exhibir en repisas o estantes.',
-        categoria: 'DecoraciÛn',
+        descripcion: 'Busto decorativo de Venom en resina pintada a mano. Pieza √∫nica para exhibir en repisas o estantes.',
+        categoria: 'Decoraci√≥n',
         imagen: 'busto-venom.jpg',
         imagenes: ['busto-venom.jpg', 'escultura-venom.jpg', 'img/iconos/logo-removebg-preview.png']
     },
@@ -323,7 +323,7 @@ const DATOS_PRODUCTOS = [
         precio: 7990,
         stock: 20,
         descripcion: 'Marco para foto de resina con detalles del simbionte en los bordes. Apto para foto 10x15cm.',
-        categoria: 'DecoraciÛn',
+        categoria: 'Decoraci√≥n',
         imagen: 'marco-venom.jpg',
         imagenes: ['marco-venom.jpg', 'img/iconos/logo-removebg-preview.png']
     }
@@ -355,8 +355,8 @@ const productos = DATOS_PRODUCTOS.map(data =>
 // ============================================
 // EXPONER EN WINDOW
 // ============================================
-// window.productos es un dato compartido entre scripts (no una funciÛn),
-// necesario para que main.js y detalle-producto.js accedan al cat·logo.
+// window.productos es un dato compartido entre scripts (no una funci√≥n),
+// necesario para que main.js y detalle-producto.js accedan al cat√°logo.
 // La alternativa (ES Modules) requiere servidor HTTP y no funciona con file://.
 window.productos    = productos;
 window.ItemCarrito  = ItemCarrito;

@@ -1,9 +1,9 @@
-/**
+Ôªø/**
  * ========================================
  * VENOM STORE - MAIN.JS
  * ========================================
  * Script principal de la tienda
- * Maneja: NavegaciÛn, Productos, Carrito
+ * Maneja: Navegaci√≥n, Productos, Carrito
  * 
  * Autor: Samanta Sukevicius
  * Proyecto: IDM Parcial 2 - Parte 2
@@ -14,7 +14,7 @@
 'use strict';
 
 // Auxiliar reusable: crea un <path> SVG con el d especificado.
-// Se define fuera del IIFE para poder usarlo tambiÈn en el bloque de login.
+// Se define fuera del IIFE para poder usarlo tambi√©n en el bloque de login.
 function crearPathSVG(d) {
     const ruta = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     ruta.setAttribute('d', d);
@@ -22,13 +22,13 @@ function crearPathSVG(d) {
 }
 
 // ========================================
-// M”DULO PRINCIPAL (IIFE para evitar contaminar window)
+// M√ìDULO PRINCIPAL (IIFE para evitar contaminar window)
 // ========================================
 
 const VenomStore = (function() {
     
     // ========================================
-    // VARIABLES PRIVADAS DEL M”DULO
+    // VARIABLES PRIVADAS DEL M√ìDULO
     // ========================================
     const LS_CLAVE_CARRITO = 'venomstore_carrito';
     let temporizadorBanner = null;  // Referencia al setTimeout del banner para poder limpiarlo
@@ -55,11 +55,11 @@ const VenomStore = (function() {
     }
     
     // ========================================
-    // INICIALIZACI”N
+    // INICIALIZACI√ìN
     // ========================================
     
     /**
-     * Inicializa la aplicaciÛn
+     * Inicializa la aplicaci√≥n
      */
     function init() {
         initNavegacion();
@@ -69,7 +69,7 @@ const VenomStore = (function() {
     }
     
     /**
-     * Verifica si la URL tiene un hash y navega a esa secciÛn
+     * Verifica si la URL tiene un hash y navega a esa secci√≥n
      */
     function verificarNavegacionHash() {
         const hash = window.location.hash;
@@ -84,11 +84,11 @@ const VenomStore = (function() {
     
     
     // ========================================
-    // NAVEGACI”N
+    // NAVEGACI√ìN
     // ========================================
     
     /**
-     * Inicializa la navegaciÛn entre secciones
+     * Inicializa la navegaci√≥n entre secciones
      */
     function initNavegacion() {
         const menuItems = document.querySelectorAll('.menu-left-item');
@@ -99,25 +99,25 @@ const VenomStore = (function() {
                 
                 const target = this.getAttribute('data-content');
                 
-                // Quitar clase 'active' de todos los items del men˙
+                // Quitar clase 'active' de todos los items del men√∫
                 menuItems.forEach(function(i) { 
                     i.classList.remove('active'); 
                 });
                 this.classList.add('active');
                 
-                // Eliminar la secciÛn del carrito del DOM si existe (destrucciÛn din·mica)
+                // Eliminar la secci√≥n del carrito del DOM si existe (destrucci√≥n din√°mica)
                 const carritoExistente = document.getElementById('content-carrito');
                 if (carritoExistente) {
                     carritoExistente.remove();
                 }
                 
-                // Desactivar todas las secciones est·ticas
+                // Desactivar todas las secciones est√°ticas
                 document.querySelectorAll('.content-section').forEach(function(s) { 
                     s.classList.remove('active'); 
                 });
                 
                 if (target === 'carrito') {
-                    // Crear la secciÛn del carrito din·micamente
+                    // Crear la secci√≥n del carrito din√°micamente
                     const seccionCarrito = crearSeccionCarrito();
                     seccionCarrito.classList.add('active');
                     document.querySelector('.content-center').append(seccionCarrito);
@@ -134,12 +134,12 @@ const VenomStore = (function() {
     
     
     // ========================================
-    // CREACI”N DIN¡MICA DE LA SECCI”N CARRITO
+    // CREACI√ìN DIN√ÅMICA DE LA SECCI√ìN CARRITO
     // ========================================
     
     /**
-     * Llena un contenedor con los elementos est·ndar del carrito.
-     * Reutilizable al crear la secciÛn y al cancelar el checkout.
+     * Llena un contenedor con los elementos est√°ndar del carrito.
+     * Reutilizable al crear la secci√≥n y al cancelar el checkout.
      * @param {HTMLElement} contenedor
      */
     function crearContenidoCarritoEstandar(contenedor) {
@@ -153,9 +153,9 @@ const VenomStore = (function() {
         svgVacio.setAttribute('fill', 'currentColor'); svgVacio.setAttribute('viewBox', '0 0 16 16'); svgVacio.setAttribute('aria-hidden', 'true');
         svgVacio.append(crearPathSVG('M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4z'));
         const h3Vacio = document.createElement('h3');
-        h3Vacio.textContent = 'Tu carrito est· vacÌo';
+        h3Vacio.textContent = 'Tu carrito est√° vac√≠o';
         const pVacio = document.createElement('p');
-        pVacio.textContent = 'Agrega productos desde la secciÛn de PRODUCTOS';
+        pVacio.textContent = 'Agrega productos desde la secci√≥n de PRODUCTOS';
         carritoVacio.append(svgVacio, h3Vacio, pVacio);
         
         const carritoItems = document.createElement('div');
@@ -199,9 +199,9 @@ const VenomStore = (function() {
     }
     
     /**
-     * Crea y retorna la secciÛn del carrito din·micamente.
+     * Crea y retorna la secci√≥n del carrito din√°micamente.
      * Se llama cuando el usuario navega al carrito y se destruye al salir.
-     * @returns {HTMLElement} SecciÛn del carrito lista para insertar en el DOM
+     * @returns {HTMLElement} Secci√≥n del carrito lista para insertar en el DOM
      */
     function crearSeccionCarrito() {
         const section = document.createElement('div');
@@ -210,7 +210,7 @@ const VenomStore = (function() {
         
         const titulo = document.createElement('h2');
         titulo.className = 'content-title';
-        titulo.textContent = '?? TU CARRITO';
+        titulo.textContent = 'üõí TU CARRITO';
         
         const subtitulo = document.createElement('p');
         subtitulo.className = 'content-subtitle';
@@ -236,7 +236,7 @@ const VenomStore = (function() {
      */
     function initProductos() {
         if (!window.productos || window.productos.length === 0) {
-            console.error('? No se encontraron productos');
+            console.error('‚ùå No se encontraron productos');
             return;
         }
         
@@ -245,11 +245,11 @@ const VenomStore = (function() {
         renderProductos(destacados, 'productos-destacados-home', true);
         renderProductos(window.productos, 'productos-grid', false);
         
-        // Renderizar ofertas en home y en la secciÛn Ofertas
+        // Renderizar ofertas en home y en la secci√≥n Ofertas
         renderOfertasHome();
         renderOfertasSeccion();
         
-        // Inicializar filtros de categorÌa
+        // Inicializar filtros de categor√≠a
         initFiltrosCategorias();
         
         actualizarContador();
@@ -257,22 +257,22 @@ const VenomStore = (function() {
 
     /**
      * Renderiza las tarjetas de ofertas fijas en el home.
-     * Cada tarjeta enlaza a la secciÛn Productos filtrada por categorÌa.
+     * Cada tarjeta enlaza a la secci√≥n Productos filtrada por categor√≠a.
      */
     function renderOfertasHome() {
         const contenedor = document.getElementById('ofertas-home');
         if (!contenedor) {
-            console.error('? No se encontrÛ el elemento #ofertas-home en el DOM');
+            console.error('‚ùå No se encontr√≥ el elemento #ofertas-home en el DOM');
             return;
         }
         contenedor.textContent = '';
 
         const OFERTAS_HOME = [
-            { categoria: 'Ropa',          emoji: '??', titulo: '20% OFF en Ropa',          descripcion: 'Remeras y buzos exclusivos del simbionte con descuento especial.',          clase: 'oferta-roja'   },
-            { categoria: 'Coleccionables',emoji: '??', titulo: 'Oferta Coleccionables',     descripcion: 'Figuras y Funkos del universo Venom a precio especial por tiempo limitado.',clase: 'oferta-naranja'},
-            { categoria: 'Accesorios',    emoji: '?', titulo: 'Flash Sale Accesorios',     descripcion: 'EnvÌo gratis en tazas, llaveros y mochilas de la colecciÛn.',              clase: 'oferta-morada' },
-            { categoria: 'DecoraciÛn',    emoji: '???', titulo: 'Decor· tu espacio',         descripcion: 'Posters y decoraciÛn del universo Venom con envÌo gratis.',               clase: 'oferta-azul'   },
-            { categoria: 'Peliculas',     emoji: '??', titulo: 'Pack PelÌculas',             descripcion: 'Complet· tu colecciÛn con los DVDs exclusivos del simbionte.',             clase: 'oferta-dorada' }
+            { categoria: 'Ropa',          emoji: 'üëï', titulo: '20% OFF en Ropa',          descripcion: 'Remeras y buzos exclusivos del simbionte con descuento especial.',          clase: 'oferta-roja'   },
+            { categoria: 'Coleccionables',emoji: 'üî•', titulo: 'Oferta Coleccionables',     descripcion: 'Figuras y Funkos del universo Venom a precio especial por tiempo limitado.',clase: 'oferta-naranja'},
+            { categoria: 'Accesorios',    emoji: '‚ö°', titulo: 'Flash Sale Accesorios',     descripcion: 'Env√≠o gratis en tazas, llaveros y mochilas de la colecci√≥n.',              clase: 'oferta-morada' },
+            { categoria: 'Decoraci√≥n',    emoji: 'üï∑Ô∏è', titulo: 'Decor√° tu espacio',         descripcion: 'Posters y decoraci√≥n del universo Venom con env√≠o gratis.',               clase: 'oferta-azul'   },
+            { categoria: 'Peliculas',     emoji: 'üé¨', titulo: 'Pack Pel√≠culas',             descripcion: 'Complet√° tu colecci√≥n con los DVDs exclusivos del simbionte.',             clase: 'oferta-dorada' }
         ];
 
         const grid = document.createElement('div');
@@ -298,7 +298,7 @@ const VenomStore = (function() {
             btn.className = 'oferta-btn';
             btn.textContent = 'Ver oferta';
             btn.addEventListener('click', function() {
-                // Navegar a la secciÛn Ofertas
+                // Navegar a la secci√≥n Ofertas
                 const menuOfertas = document.querySelector('.menu-left-item[data-content="ofertas"]');
                 if (menuOfertas) menuOfertas.click();
             });
@@ -311,8 +311,8 @@ const VenomStore = (function() {
     }
 
     /**
-     * Renderiza las tarjetas de oferta en la secciÛn dedicada #ofertas-seccion.
-     * Cada tarjeta enlaza a Productos filtrado por su categorÌa.
+     * Renderiza las tarjetas de oferta en la secci√≥n dedicada #ofertas-seccion.
+     * Cada tarjeta enlaza a Productos filtrado por su categor√≠a.
      */
     function renderOfertasSeccion() {
         const contenedor = document.getElementById('ofertas-seccion');
@@ -320,11 +320,11 @@ const VenomStore = (function() {
         contenedor.textContent = '';
 
         const OFERTAS = [
-            { categoria: 'Ropa',           emoji: '??', titulo: '20% OFF en Ropa',       descripcion: 'Remeras y buzos exclusivos del simbionte con descuento especial por tiempo limitado.',         clase: 'oferta-roja'    },
-            { categoria: 'Coleccionables', emoji: '??', titulo: 'Oferta Coleccionables', descripcion: 'Figuras articuladas y Funkos del universo Venom a precio especial. °Pocas unidades!',        clase: 'oferta-naranja' },
-            { categoria: 'Accesorios',     emoji: '?', titulo: 'Flash Sale Accesorios', descripcion: 'EnvÌo gratis en tazas, llaveros y mochilas de la colecciÛn. Solo por hoy.',                   clase: 'oferta-morada'  },
-            { categoria: 'DecoraciÛn',     emoji: '???', titulo: 'Decor· tu espacio',     descripcion: 'Posters y decoraciÛn del universo Venom con envÌo gratis a todo el paÌs.',                   clase: 'oferta-azul'    },
-            { categoria: 'Peliculas',      emoji: '??', titulo: 'Pack PelÌculas',         descripcion: 'Complet· tu colecciÛn con los DVDs exclusivos del simbionte y contenido extra.',            clase: 'oferta-dorada'  }
+            { categoria: 'Ropa',           emoji: 'üëï', titulo: '20% OFF en Ropa',       descripcion: 'Remeras y buzos exclusivos del simbionte con descuento especial por tiempo limitado.',         clase: 'oferta-roja'    },
+            { categoria: 'Coleccionables', emoji: 'üî•', titulo: 'Oferta Coleccionables', descripcion: 'Figuras articuladas y Funkos del universo Venom a precio especial. ¬°Pocas unidades!',        clase: 'oferta-naranja' },
+            { categoria: 'Accesorios',     emoji: '‚ö°', titulo: 'Flash Sale Accesorios', descripcion: 'Env√≠o gratis en tazas, llaveros y mochilas de la colecci√≥n. Solo por hoy.',                   clase: 'oferta-morada'  },
+            { categoria: 'Decoraci√≥n',     emoji: 'üï∑Ô∏è', titulo: 'Decor√° tu espacio',     descripcion: 'Posters y decoraci√≥n del universo Venom con env√≠o gratis a todo el pa√≠s.',                   clase: 'oferta-azul'    },
+            { categoria: 'Peliculas',      emoji: 'üé¨', titulo: 'Pack Pel√≠culas',         descripcion: 'Complet√° tu colecci√≥n con los DVDs exclusivos del simbionte y contenido extra.',            clase: 'oferta-dorada'  }
         ];
 
         const grid = document.createElement('div');
@@ -373,13 +373,13 @@ const VenomStore = (function() {
      * Renderiza productos en un contenedor
      * @param {Array} listaProductos - Array de productos a mostrar
      * @param {string} containerId - ID del contenedor
-     * @param {boolean} esDestacados - Si es la secciÛn de destacados (menos columnas)
+     * @param {boolean} esDestacados - Si es la secci√≥n de destacados (menos columnas)
      */
     function renderProductos(listaProductos, containerId, esDestacados) {
         const container = document.getElementById(containerId);
         if (!container) return;
         
-        // Limpiar contenedor usando textContent (m·s eficiente)
+        // Limpiar contenedor usando textContent (m√°s eficiente)
         container.textContent = '';
         
         // Crear row de Bootstrap con UL para accesibilidad
@@ -398,7 +398,7 @@ const VenomStore = (function() {
     /**
      * Crea el elemento DOM de un producto
      * @param {Object} producto - Datos del producto
-     * @param {boolean} esDestacados - Si es para secciÛn destacados
+     * @param {boolean} esDestacados - Si es para secci√≥n destacados
      * @returns {HTMLElement} Elemento LI del producto
      */
     function crearProductoElemento(producto, esDestacados) {
@@ -416,7 +416,7 @@ const VenomStore = (function() {
         card.className = 'producto-card';
         card.setAttribute('data-producto-id', producto.id);
         
-        // Crear link (navega a la p·gina de detalle)
+        // Crear link (navega a la p√°gina de detalle)
         const link = document.createElement('a');
         link.href = 'detalle-producto.html?id=' + producto.id;
         link.className = 'producto-link';
@@ -429,7 +429,7 @@ const VenomStore = (function() {
             this.src = 'img/iconos/logo-removebg-preview.png';
         });
         
-        // TÌtulo
+        // T√≠tulo
         const h3 = document.createElement('h3');
         h3.textContent = producto.nombre;
         
@@ -444,7 +444,7 @@ const VenomStore = (function() {
         catBadge.textContent = producto.categoria;
         link.append(img, h3, precio, catBadge);
         
-        // BotÛn: se le agrega el evento aquÌ mismo (sin buscar el botÛn despuÈs por ID/clase)
+        // Bot√≥n: se le agrega el evento aqu√≠ mismo (sin buscar el bot√≥n despu√©s por ID/clase)
         const btn = document.createElement('button');
         btn.className = 'btn-agregar';
         btn.textContent = 'Agregar al Carrito';
@@ -464,12 +464,12 @@ const VenomStore = (function() {
     }
     
     // ========================================
-    // FILTROS DE CATEGORÕA + BANNER OFERTA
+    // FILTROS DE CATEGOR√çA + BANNER OFERTA
     // ========================================
     
     /**
-     * Genera los botones de filtro por categorÌa en #filtros-wrapper.
-     * Cumple requisito: cat·logo filtrable por categorÌa.
+     * Genera los botones de filtro por categor√≠a en #filtros-wrapper.
+     * Cumple requisito: cat√°logo filtrable por categor√≠a.
      */
     function initFiltrosCategorias() {
         const wrapper = document.getElementById('filtros-wrapper');
@@ -483,7 +483,7 @@ const VenomStore = (function() {
         const contenedor = document.createElement('div');
         contenedor.className = 'filtros-categoria';
         
-        // BotÛn "Todos"
+        // Bot√≥n "Todos"
         const btnTodos = document.createElement('button');
         btnTodos.className = 'btn-filtro active';
         btnTodos.textContent = 'Todos';
@@ -493,7 +493,7 @@ const VenomStore = (function() {
         });
         contenedor.append(btnTodos);
         
-        // Botones por categorÌa
+        // Botones por categor√≠a
         categorias.forEach(function(cat) {
             const btn = document.createElement('button');
             btn.className = 'btn-filtro';
@@ -511,10 +511,10 @@ const VenomStore = (function() {
     }
     
     /**
-     * Aplica el filtro de categorÌa sin mostrar el banner.
-     * Se usa tanto desde los botones (que despuÈs muestran el banner)
-     * como desde el botÛn de acciÛn del banner (para evitar loop de banners).
-     * @param {string} cat - CategorÌa a filtrar, o 'todos'
+     * Aplica el filtro de categor√≠a sin mostrar el banner.
+     * Se usa tanto desde los botones (que despu√©s muestran el banner)
+     * como desde el bot√≥n de acci√≥n del banner (para evitar loop de banners).
+     * @param {string} cat - Categor√≠a a filtrar, o 'todos'
      */
     function aplicarFiltroCat(cat) {
         const contenedor = document.querySelector('.filtros-categoria');
@@ -530,7 +530,7 @@ const VenomStore = (function() {
     }
     
     /**
-     * Marca el botÛn de filtro activo y quita la clase del resto.
+     * Marca el bot√≥n de filtro activo y quita la clase del resto.
      */
     function actualizarFiltroActivo(contenedor, btnActivo) {
         contenedor.querySelectorAll('.btn-filtro').forEach(function(b) {
@@ -540,58 +540,58 @@ const VenomStore = (function() {
     }
     
     /**
-     * Muestra un banner flotante de oferta especial por categorÌa.
-     * El banner se elimina del DOM autom·ticamente despuÈs de 10 segundos.
+     * Muestra un banner flotante de oferta especial por categor√≠a.
+     * El banner se elimina del DOM autom√°ticamente despu√©s de 10 segundos.
      * Cumple requisito obligatorio del enunciado.
-     * @param {string} categoria - Nombre de la categorÌa seleccionada
+     * @param {string} categoria - Nombre de la categor√≠a seleccionada
      */
     /**
-     * Muestra un banner flotante de oferta especial por categorÌa.
+     * Muestra un banner flotante de oferta especial por categor√≠a.
      * El banner rota aleatoriamente entre distintos tipos de oferta.
-     * Tiene un botÛn de interacciÛn: navega a la secciÛn Productos con el filtro activo.
+     * Tiene un bot√≥n de interacci√≥n: navega a la secci√≥n Productos con el filtro activo.
      * Se elimina del DOM con .remove() a los 10 segundos.
-     * @param {string} categoria - Nombre de la categorÌa seleccionada
+     * @param {string} categoria - Nombre de la categor√≠a seleccionada
      */
     function mostrarBannerOferta(categoria) {
         // Eliminar banner anterior si ya existe
         const bannerExistente = document.getElementById('banner-oferta');
         if (bannerExistente) bannerExistente.remove();
         
-        // Limpiar temporizador anterior para evitar acumulaciÛn de timers
+        // Limpiar temporizador anterior para evitar acumulaci√≥n de timers
         if (temporizadorBanner) {
             clearTimeout(temporizadorBanner);
             temporizadorBanner = null;
         }
         
-        // Tipos de banner ó se elige uno al azar cada vez que cambia la categorÌa
+        // Tipos de banner ‚Äî se elige uno al azar cada vez que cambia la categor√≠a
         const TIPOS_BANNER = [
             {
-                titulo:  '?? OFERTA DEL DÕA',
-                mensaje: '°20% OFF en toda la categorÌa ' + categoria + ' por tiempo limitado!',
+                titulo:  'üî• OFERTA DEL D√çA',
+                mensaje: '¬°20% OFF en toda la categor√≠a ' + categoria + ' por tiempo limitado!',
                 accion:  'Ver ' + categoria,
                 clase:   'banner-rojo'
             },
             {
-                titulo:  '? FLASH SALE',
-                mensaje: 'EnvÌo GRATIS en todos los productos de ' + categoria + ' hoy.',
+                titulo:  '‚ö° FLASH SALE',
+                mensaje: 'Env√≠o GRATIS en todos los productos de ' + categoria + ' hoy.',
                 accion:  'Comprar ahora',
                 clase:   'banner-naranja'
             },
             {
-                titulo:  '??? UNIVERSO VENOM',
-                mensaje: 'Los mejores artÌculos de ' + categoria + ' con hasta 12 cuotas sin interÈs.',
+                titulo:  'üï∑Ô∏è UNIVERSO VENOM',
+                mensaje: 'Los mejores art√≠culos de ' + categoria + ' con hasta 12 cuotas sin inter√©s.',
                 accion:  'Explorar ' + categoria,
                 clase:   'banner-morado'
             },
             {
-                titulo:  '?? NUEVO STOCK',
-                mensaje: '°Llegaron nuevos productos de ' + categoria + ' al universo del simbionte!',
+                titulo:  'üí• NUEVO STOCK',
+                mensaje: '¬°Llegaron nuevos productos de ' + categoria + ' al universo del simbionte!',
                 accion:  'Ver novedades',
                 clase:   'banner-azul'
             },
             {
-                titulo:  '?? TOP VENTAS',
-                mensaje: 'Los ' + categoria + ' favoritos de nuestros clientes. °Antes que se agoten!',
+                titulo:  'üèÜ TOP VENTAS',
+                mensaje: 'Los ' + categoria + ' favoritos de nuestros clientes. ¬°Antes que se agoten!',
                 accion:  'Ver ranking',
                 clase:   'banner-dorado'
             }
@@ -606,39 +606,39 @@ const VenomStore = (function() {
         
         const btnCerrar = document.createElement('button');
         btnCerrar.className = 'banner-cerrar';
-        btnCerrar.textContent = '?';
+        btnCerrar.textContent = '‚úï';
         btnCerrar.setAttribute('aria-label', 'Cerrar oferta');
         btnCerrar.addEventListener('click', function() { banner.remove(); });
         
         const tituloBanner = document.createElement('h3');
-        tituloBanner.textContent = tipo.titulo + ' ó ' + categoria.toUpperCase();
+        tituloBanner.textContent = tipo.titulo + ' ‚Äî ' + categoria.toUpperCase();
         
         const descBanner = document.createElement('p');
         descBanner.textContent = tipo.mensaje;
         
-        // BotÛn de interacciÛn: navega a Productos con el filtro de la categorÌa activo
+        // Bot√≥n de interacci√≥n: navega a Productos con el filtro de la categor√≠a activo
         const btnAccion = document.createElement('button');
         btnAccion.className = 'banner-accion';
         btnAccion.textContent = tipo.accion;
         btnAccion.addEventListener('click', function() {
             banner.remove();
             const seccionProductos = document.getElementById('content-productos');
-            // Navegar a la secciÛn Ofertas
+            // Navegar a la secci√≥n Ofertas
             const menuOfertas = document.querySelector('.menu-left-item[data-content="ofertas"]');
             if (menuOfertas) menuOfertas.click();
         });
         
         const countdown = document.createElement('span');
         countdown.className = 'banner-countdown';
-        countdown.textContent = '? Cierra en 10s';
+        countdown.textContent = '‚è± Cierra en 10s';
         
         banner.append(btnCerrar, tituloBanner, descBanner, btnAccion, countdown);
         document.body.append(banner);
         
-        // Cuenta regresiva + eliminaciÛn del DOM con .remove() a los 10 segundos
+        // Cuenta regresiva + eliminaci√≥n del DOM con .remove() a los 10 segundos
         let segundos = 9;
         const intervalo = setInterval(function() {
-            countdown.textContent = '? Cierra en ' + segundos + 's';
+            countdown.textContent = '‚è± Cierra en ' + segundos + 's';
             segundos--;
             if (segundos < 0) clearInterval(intervalo);
         }, 1000);
@@ -653,14 +653,14 @@ const VenomStore = (function() {
     
     
     // ========================================
-    // CARRITO - L”GICA DE DATOS (separada de UI)
+    // CARRITO - L√ìGICA DE DATOS (separada de UI)
     // ========================================
     
     /**
-     * Agrega un producto al carrito (solo lÛgica de datos).
-     * Recibe el objeto producto completo, evitando una b˙squeda adicional.
+     * Agrega un producto al carrito (solo l√≥gica de datos).
+     * Recibe el objeto producto completo, evitando una b√∫squeda adicional.
      * @param {Object} producto - Objeto producto
-     * @returns {boolean} true si se agregÛ correctamente
+     * @returns {boolean} true si se agreg√≥ correctamente
      */
     function agregarProductoAlCarrito(producto) {
         if (!producto) return false;
@@ -671,13 +671,13 @@ const VenomStore = (function() {
         });
         
         if (existente) {
-            // Usar ItemCarrito para encapsular la lÛgica de incremento
+            // Usar ItemCarrito para encapsular la l√≥gica de incremento
             const itemCarrito = ItemCarrito.fromPlainObject(existente);
             if (itemCarrito.cantidad < producto.stock) {
                 itemCarrito.incrementar();
                 existente.cantidad = itemCarrito.cantidad;
             } else {
-                return false; // Stock m·ximo alcanzado
+                return false; // Stock m√°ximo alcanzado
             }
         } else {
             // Crear nueva instancia con la clase constructora
@@ -690,10 +690,10 @@ const VenomStore = (function() {
     }
     
     /**
-     * Modifica la cantidad de un producto (solo lÛgica de datos)
+     * Modifica la cantidad de un producto (solo l√≥gica de datos)
      * @param {number} id - ID del producto
      * @param {number} cambio - Cantidad a sumar/restar
-     * @returns {boolean} true si se modificÛ
+     * @returns {boolean} true si se modific√≥
      */
     function modificarCantidadEnCarrito(id, cambio) {
         const carrito = obtenerCarrito();
@@ -714,7 +714,7 @@ const VenomStore = (function() {
     }
     
     /**
-     * Elimina un producto del carrito (solo lÛgica de datos)
+     * Elimina un producto del carrito (solo l√≥gica de datos)
      * @param {number} id - ID del producto
      */
     function eliminarProductoDelCarrito(id) {
@@ -724,7 +724,7 @@ const VenomStore = (function() {
     }
     
     /**
-     * VacÌa el carrito completamente
+     * Vac√≠a el carrito completamente
      */
     function vaciarCarrito() {
         localStorage.removeItem(LS_CLAVE_CARRITO);
@@ -732,17 +732,17 @@ const VenomStore = (function() {
     
     
     // ========================================
-    // CARRITO - INTERFAZ DE USUARIO (separada de lÛgica)
+    // CARRITO - INTERFAZ DE USUARIO (separada de l√≥gica)
     // ========================================
     
     /**
      * Agrega al carrito y actualiza UI.
-     * Recibe el objeto producto completo para evitar una b˙squeda adicional.
+     * Recibe el objeto producto completo para evitar una b√∫squeda adicional.
      * @param {Object} producto - Objeto producto
      */
     function agregarAlCarrito(producto) {
         if (!producto) {
-            console.error('? Producto no v·lido');
+            console.error('‚ùå Producto no v√°lido');
             return;
         }
         
@@ -750,15 +750,15 @@ const VenomStore = (function() {
         
         if (agregado) {
             actualizarContador();
-            mostrarToast('? ' + producto.nombre + ' agregado al carrito');
+            mostrarToast('‚úÖ ' + producto.nombre + ' agregado al carrito');
         } else {
-            mostrarToast('?? Stock m·ximo alcanzado');
+            mostrarToast('‚ö†Ô∏è Stock m√°ximo alcanzado');
         }
     }
     
     /**
      * Muestra un toast de Bootstrap con el mensaje.
-     * Reutiliza la instancia existente para evitar conflictos al presionar r·pido.
+     * Reutiliza la instancia existente para evitar conflictos al presionar r√°pido.
      * @param {string} mensaje - Mensaje a mostrar
      */
     function mostrarToast(mensaje) {
@@ -804,7 +804,7 @@ const VenomStore = (function() {
         const carritoTotal    = document.getElementById('carrito-total');
         const carritoAcciones = document.getElementById('carrito-acciones');
         
-        // Si el carrito est· vacÌo
+        // Si el carrito est√° vac√≠o
         if (carrito.length === 0) {
             if (carritoVacio)    carritoVacio.classList.remove('oculto');
             if (carritoItems)    carritoItems.textContent = '';
@@ -884,7 +884,7 @@ const VenomStore = (function() {
         
         const btnMenos = document.createElement('button');
         btnMenos.className = 'btn-cantidad menos';
-        btnMenos.textContent = '-';
+        btnMenos.textContent = '‚àí';
         btnMenos.disabled = item.cantidad <= 1;
         btnMenos.addEventListener('click', function() {
             modificarCantidad(item.producto.id, -1);
@@ -939,7 +939,7 @@ const VenomStore = (function() {
         const contador = document.getElementById('contador-carrito');
         if (contador) contador.textContent = totalItems;
         
-        // Badge de monto total visible en el men˙ izquierdo
+        // Badge de monto total visible en el men√∫ izquierdo
         const totalBadge = document.getElementById('total-carrito-badge');
         if (totalBadge) {
             if (totalMonto > 0) {
@@ -953,10 +953,10 @@ const VenomStore = (function() {
     }
     
     /**
-     * Inicializa eventos globales con delegaciÛn
+     * Inicializa eventos globales con delegaci√≥n
      */
     function initEventosGlobales() {
-        // Usar delegaciÛn de eventos para el botÛn finalizar
+        // Usar delegaci√≥n de eventos para el bot√≥n finalizar
         document.addEventListener('click', function(e) {
             if (e.target && e.target.id === 'btn-finalizar-compra') {
                 mostrarCheckout();
@@ -986,7 +986,7 @@ const VenomStore = (function() {
     }
     
     /**
-     * Cancela el checkout y vuelve a la vista est·ndar del carrito.
+     * Cancela el checkout y vuelve a la vista est√°ndar del carrito.
      * Cumple requisito: el proceso puede cancelarse para seguir comprando.
      */
     function cancelarCheckout() {
@@ -1008,13 +1008,13 @@ const VenomStore = (function() {
         
         const h3 = document.createElement('h3');
         h3.className = 'checkout-titulo';
-        h3.textContent = '?? DATOS DE ENVÕO Y PAGO';
+        h3.textContent = 'üì¶ DATOS DE ENV√çO Y PAGO';
         
         // Resumen del pedido
         const resumen = document.createElement('div');
         resumen.className = 'checkout-resumen';
         const resumenP = document.createElement('p');
-        resumenP.textContent = carrito.length + ' producto(s) ó ';
+        resumenP.textContent = carrito.length + ' producto(s) ‚Äî ';
         const resumenStrong = document.createElement('strong');
         resumenStrong.textContent = 'Total: $' + total.toLocaleString('es-AR');
         resumenP.append(resumenStrong);
@@ -1046,7 +1046,7 @@ const VenomStore = (function() {
             }
             input.id = id; input.name = id;
             if (requerido) input.required = true;
-            // ValidaciÛn en vivo: quita la clase de error cuando el campo se completa
+            // Validaci√≥n en vivo: quita la clase de error cuando el campo se completa
             input.addEventListener('input', function() {
                 if (this.value.trim()) {
                     grupo.classList.remove('campo-error');
@@ -1063,44 +1063,44 @@ const VenomStore = (function() {
             return grupo;
         }
         
-        // --- SecciÛn: Datos del cliente ---
+        // --- Secci√≥n: Datos del cliente ---
         const secCliente = document.createElement('div');
         secCliente.className = 'checkout-seccion';
         const h4Cliente = document.createElement('h4');
-        h4Cliente.textContent = '?? Datos del cliente';
+        h4Cliente.textContent = 'üë§ Datos del cliente';
         secCliente.append(
             h4Cliente,
             crearCampo('co-nombre',   'Nombre completo', 'text',  true),
-            crearCampo('co-telefono', 'TelÈfono',         'tel',   true),
+            crearCampo('co-telefono', 'Tel√©fono',         'tel',   true),
             crearCampo('co-email',    'Email',             'email', true)
         );
         
-        // --- SecciÛn: Datos de entrega ---
+        // --- Secci√≥n: Datos de entrega ---
         const secEnvio = document.createElement('div');
         secEnvio.className = 'checkout-seccion';
         const h4Envio = document.createElement('h4');
-        h4Envio.textContent = '?? Datos de entrega';
+        h4Envio.textContent = 'üìç Datos de entrega';
         secEnvio.append(
             h4Envio,
-            crearCampo('co-direccion', 'DirecciÛn de entrega', 'text', true),
+            crearCampo('co-direccion', 'Direcci√≥n de entrega', 'text', true),
             crearCampo('co-fecha',     'Fecha de entrega',      'date', true)
         );
         
-        // --- SecciÛn: MÈtodo de pago ---
+        // --- Secci√≥n: M√©todo de pago ---
         const secPago = document.createElement('div');
         secPago.className = 'checkout-seccion';
         const h4Pago = document.createElement('h4');
-        h4Pago.textContent = '?? MÈtodo de pago';
+        h4Pago.textContent = 'üí≥ M√©todo de pago';
         
-        const campoMetodo = crearCampo('co-metodo', 'MÈtodo de pago', 'select', true, [
-            { value: '',         label: 'Seleccion· un mÈtodo' },
+        const campoMetodo = crearCampo('co-metodo', 'M√©todo de pago', 'select', true, [
+            { value: '',         label: 'Seleccion√° un m√©todo' },
             { value: 'efectivo', label: 'Efectivo' },
-            { value: 'debito',   label: 'Tarjeta de dÈbito' },
-            { value: 'credito',  label: 'Tarjeta de crÈdito' }
+            { value: 'debito',   label: 'Tarjeta de d√©bito' },
+            { value: 'credito',  label: 'Tarjeta de cr√©dito' }
         ]);
         
         const campoCuotas = crearCampo('co-cuotas', 'Cuotas', 'select', false, [
-            { value: '1',  label: '1 cuota (sin interÈs)' },
+            { value: '1',  label: '1 cuota (sin inter√©s)' },
             { value: '3',  label: '3 cuotas' },
             { value: '6',  label: '6 cuotas' },
             { value: '12', label: '12 cuotas' }
@@ -1108,26 +1108,26 @@ const VenomStore = (function() {
         campoCuotas.id = 'grupo-cuotas';
         campoCuotas.classList.add('oculto');
         
-        // SecciÛn de datos de tarjeta (dÈbito o crÈdito)
+        // Secci√≥n de datos de tarjeta (d√©bito o cr√©dito)
         const seccionTarjeta = document.createElement('div');
         seccionTarjeta.id = 'seccion-tarjeta';
         seccionTarjeta.className = 'checkout-seccion oculto';
         const h4Tarjeta = document.createElement('h4');
-        h4Tarjeta.textContent = '?? Datos de la tarjeta';
+        h4Tarjeta.textContent = 'üí≥ Datos de la tarjeta';
         seccionTarjeta.append(
             h4Tarjeta,
-            crearCampo('co-num-tarjeta',   'N˙mero de tarjeta (16 dÌgitos)', 'text',  false),
+            crearCampo('co-num-tarjeta',   'N√∫mero de tarjeta (16 d√≠gitos)', 'text',  false),
             crearCampo('co-vencimiento',   'Fecha de vencimiento (MM/AA)',    'text',  false),
-            crearCampo('co-cvv',           'CÛdigo de seguridad (CVV)',       'text',  false),
+            crearCampo('co-cvv',           'C√≥digo de seguridad (CVV)',       'text',  false),
             crearCampo('co-titular',       'Nombre del titular',              'text',  false)
         );
         
-        // Mostrar/ocultar secciÛn de tarjeta y cuotas seg˙n mÈtodo
+        // Mostrar/ocultar secci√≥n de tarjeta y cuotas seg√∫n m√©todo
         campoMetodo.querySelector('select').addEventListener('change', function() {
             const esTarjeta = this.value === 'credito' || this.value === 'debito';
             seccionTarjeta.classList.toggle('oculto', !esTarjeta);
             campoCuotas.classList.toggle('oculto', this.value !== 'credito');
-            // Marcar campos de tarjeta como requeridos din·micamente
+            // Marcar campos de tarjeta como requeridos din√°micamente
             seccionTarjeta.querySelectorAll('input').forEach(function(inp) {
                 inp.required = esTarjeta;
             });
@@ -1135,11 +1135,11 @@ const VenomStore = (function() {
         
         secPago.append(h4Pago, campoMetodo, seccionTarjeta, campoCuotas);
         
-        // Mensaje de error de validaciÛn
+        // Mensaje de error de validaci√≥n
         const errorMsg = document.createElement('p');
         errorMsg.id = 'checkout-error';
         errorMsg.className = 'checkout-error oculto';
-        errorMsg.textContent = '?? Por favor complet· todos los campos requeridos.';
+        errorMsg.textContent = '‚ö†Ô∏è Por favor complet√° todos los campos requeridos.';
         
         // --- Botones: cancelar y confirmar ---
         const botonesDiv = document.createElement('div');
@@ -1148,13 +1148,13 @@ const VenomStore = (function() {
         const btnCancelar = document.createElement('button');
         btnCancelar.type = 'button';
         btnCancelar.className = 'btn-cancelar-checkout';
-        btnCancelar.textContent = '? Volver al carrito';
+        btnCancelar.textContent = '‚Üê Volver al carrito';
         btnCancelar.addEventListener('click', cancelarCheckout);
         
         const btnConfirmar = document.createElement('button');
         btnConfirmar.type = 'submit';
         btnConfirmar.className = 'btn-confirmar-checkout';
-        btnConfirmar.textContent = '? CONFIRMAR COMPRA';
+        btnConfirmar.textContent = '‚úÖ CONFIRMAR COMPRA';
         
         botonesDiv.append(btnCancelar, btnConfirmar);
         
@@ -1171,8 +1171,8 @@ const VenomStore = (function() {
     
     /**
      * Valida y procesa la compra.
-     * Marca visualmente con .campo-error los campos vacÌos (requisito: destacar campos inv·lidos).
-     * Cumple requisito: validaciÛn de DOM, no solo atributo required.
+     * Marca visualmente con .campo-error los campos vac√≠os (requisito: destacar campos inv√°lidos).
+     * Cumple requisito: validaci√≥n de DOM, no solo atributo required.
      * @param {HTMLFormElement} form
      * @param {number} total
      */
@@ -1192,7 +1192,7 @@ const VenomStore = (function() {
             { selector: '#co-metodo',    valor: form.querySelector('#co-metodo').value }
         ];
         
-        // Marcar visualmente los campos vacÌos (validaciÛn DOM)
+        // Marcar visualmente los campos vac√≠os (validaci√≥n DOM)
         let hayErrores = false;
         camposRequeridos.forEach(function(campo) {
             if (!campo.valor) {
@@ -1223,7 +1223,7 @@ const VenomStore = (function() {
         const modal = new bootstrap.Modal(document.getElementById('graciasModal'));
         modal.show();
         
-        // Al cerrar el modal de Èxito volver al Home
+        // Al cerrar el modal de √©xito volver al Home
         document.getElementById('graciasModal').addEventListener('hidden.bs.modal', function() {
             const menuHome = document.querySelector('.menu-left-item[data-content="home"]');
             if (menuHome) menuHome.click();
@@ -1232,14 +1232,14 @@ const VenomStore = (function() {
     
     
     // ========================================
-    // API P⁄BLICA DEL M”DULO
+    // API P√öBLICA DEL M√ìDULO
     // ========================================
     // "evitar contaminar window"
     return {
         init,
         renderCarrito,
         actualizarContador,
-        mostrarToastPublico: mostrarToast   // nombre distinto ? no se puede abreviar
+        mostrarToastPublico: mostrarToast   // nombre distinto ‚Üí no se puede abreviar
     };
     
 })();
@@ -1247,8 +1247,8 @@ const VenomStore = (function() {
 
 // ========================================
 // INICIALIZAR + EVENTOS LOGIN
-// Los scripts usan el atributo defer ? el DOM ya est· construido cuando se ejecutan.
-// DOMContentLoaded serÌa redundante aquÌ, por lo que se llama directamente.
+// Los scripts usan el atributo defer ‚Üí el DOM ya est√° construido cuando se ejecutan.
+// DOMContentLoaded ser√≠a redundante aqu√≠, por lo que se llama directamente.
 // El bloque se envuelve en IIFE para no contaminar el scope global.
 // ========================================
 
@@ -1256,7 +1256,7 @@ VenomStore.init();
 
 (function() {
 
-    // --- Toggle mostrar/ocultar contraseÒa (sin innerHTML) ---
+    // --- Toggle mostrar/ocultar contrase√±a (sin innerHTML) ---
     function alternarPassword() {
         const inputPassword = document.getElementById('loginPassword');
         const iconoOjo = document.getElementById('eyeIcon');
@@ -1282,7 +1282,7 @@ VenomStore.init();
         }
     }
     
-    // Adjuntar evento al botÛn con addEventListener (sin onclick en el HTML)
+    // Adjuntar evento al bot√≥n con addEventListener (sin onclick en el HTML)
     const btnAlternarPassword = document.getElementById('btnTogglePassword');
     if (btnAlternarPassword) {
         btnAlternarPassword.addEventListener('click', alternarPassword);
@@ -1292,7 +1292,7 @@ VenomStore.init();
     const formularioLogin = document.getElementById('loginForm');
     if (formularioLogin) {
 
-        // ValidaciÛn en vivo: quita el error cuando el usuario escribe
+        // Validaci√≥n en vivo: quita el error cuando el usuario escribe
         ['loginEmail', 'loginPassword'].forEach(function(idCampo) {
             const input = document.getElementById(idCampo);
             if (input) {
@@ -1333,17 +1333,17 @@ VenomStore.init();
 
             // Validar password
             if (!inputPassword.value.trim()) {
-                marcarErrorLogin(inputPassword, 'La contraseÒa es obligatoria');
+                marcarErrorLogin(inputPassword, 'La contrase√±a es obligatoria');
                 hayErrores = true;
             }
 
             if (hayErrores) return;
 
-            // …xito: cerrar modal y mostrar toast
+            // √âxito: cerrar modal y mostrar toast
             const modalEl = document.getElementById('modalLogin');
             const instanciaModal = bootstrap.Modal.getInstance(modalEl);
             if (instanciaModal) instanciaModal.hide();
-            VenomStore.mostrarToastPublico('? SesiÛn iniciada correctamente');
+            VenomStore.mostrarToastPublico('‚úÖ Sesi√≥n iniciada correctamente');
         });
     }
 
